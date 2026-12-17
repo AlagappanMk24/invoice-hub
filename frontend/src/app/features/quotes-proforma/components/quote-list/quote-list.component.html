@@ -1,0 +1,73 @@
+<app-data-grid-shell
+  title="Quotes & Proforma"
+  description="Review and track customer estimates."
+  searchPlaceholder="Search by quote number, customer, or email..."
+  [searchTerm]="search()"
+  [statusFilter]="statusFilter()"
+  [statusOptions]="statusOptions"
+  [resultCount]="filteredQuotes().length"
+  [page]="page()"
+  [totalPages]="totalPages()"
+  exportLabel="Export Quotes CSV"
+  (searchTermChange)="setSearch($event)"
+  (statusFilterChange)="setStatusFilter($event)"
+  (exportRequested)="exportCsv()"
+  (pageChange)="page.set($event)"
+>
+  <svg grid-title-icon lucideFileStack class="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true"></svg>
+
+  <table class="data-grid-table">
+    <thead>
+      <tr>
+        <th>Quote #</th>
+        <th>Customer</th>
+        <th>Issue Date</th>
+        <th>Expiry Date</th>
+        <th class="text-center">Status</th>
+        <th class="text-right">Grand Total</th>
+        <th class="text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (quote of paginatedQuotes(); track quote.id) {
+        <tr>
+          <td class="font-mono font-bold text-blue-600 dark:text-blue-300">{{ quote.quoteNumber }}</td>
+          <td>
+            <div class="font-semibold">{{ quote.customerName }}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">{{ quote.customerEmail }}</div>
+          </td>
+          <td>{{ quote.issueDate | date: 'yyyy-MM-dd' }}</td>
+          <td>{{ quote.expirationDate | date: 'yyyy-MM-dd' }}</td>
+          <td class="text-center"><app-status-badge [status]="quote.status"></app-status-badge></td>
+          <td class="text-right font-bold">{{ quote.currency }} {{ quote.grandTotal | number: '1.2-2' }}</td>
+          <td class="text-center">
+            <button
+              type="button"
+              class="data-grid-row-action"
+              [attr.aria-expanded]="expandedQuoteId() === quote.id"
+              [attr.aria-label]="(expandedQuoteId() === quote.id ? 'Hide ' : 'View ') + quote.quoteNumber + ' details'"
+              [title]="expandedQuoteId() === quote.id ? 'Hide details' : 'View details'"
+              (click)="toggleDetails(quote.id)"
+            >
+              <svg lucideEye class="h-4 w-4" aria-hidden="true"></svg>
+            </button>
+          </td>
+        </tr>
+        @if (expandedQuoteId() === quote.id) {
+          <tr class="data-grid-detail-row">
+            <td colspan="7">
+              <div class="grid gap-2 sm:grid-cols-3">
+                <span><strong>Subtotal:</strong> {{ quote.currency }} {{ quote.subtotal | number: '1.2-2' }}</span>
+                <span><strong>Tax:</strong> {{ quote.currency }} {{ quote.taxTotal | number: '1.2-2' }}</span>
+                <span><strong>Discount:</strong> {{ quote.currency }} {{ quote.discountTotal | number: '1.2-2' }}</span>
+              </div>
+              @if (quote.notes) { <p class="mt-2">{{ quote.notes }}</p> }
+            </td>
+          </tr>
+        }
+      } @empty {
+        <tr><td colspan="7" class="py-10 text-center text-slate-500 dark:text-slate-400">No quotes match your filters.</td></tr>
+      }
+    </tbody>
+  </table>
+</app-data-grid-shell>

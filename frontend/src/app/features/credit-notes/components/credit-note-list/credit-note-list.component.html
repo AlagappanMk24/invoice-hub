@@ -1,0 +1,110 @@
+<app-data-grid-shell
+  title="Credit Notes"
+  description="Track issued credits and their remaining balances."
+  searchPlaceholder="Search by credit note, invoice, or customer..."
+  [searchTerm]="search()"
+  [statusFilter]="statusFilter()"
+  [statusOptions]="statusOptions"
+  [resultCount]="filteredCreditNotes().length"
+  [page]="page()"
+  [totalPages]="totalPages()"
+  exportLabel="Export Credit Notes CSV"
+  (searchTermChange)="setSearch($event)"
+  (statusFilterChange)="setStatusFilter($event)"
+  (exportRequested)="exportCsv()"
+  (pageChange)="page.set($event)"
+>
+  <svg
+    grid-title-icon
+    lucideReceiptText
+    class="h-5 w-5 text-blue-600 dark:text-blue-400"
+    aria-hidden="true"
+  ></svg>
+
+  <table class="data-grid-table">
+    <thead>
+      <tr>
+        <th>Credit Note #</th>
+        <th>Invoice #</th>
+        <th>Customer</th>
+        <th>Issue Date</th>
+        <th class="text-center">Status</th>
+        <th class="text-right">Credit Total</th>
+        <th class="text-right">Remaining</th>
+        <th class="text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (note of paginatedCreditNotes(); track note.id) {
+        <tr>
+          <td class="font-mono font-bold text-blue-600 dark:text-blue-300">
+            {{ note.creditNoteNumber }}
+          </td>
+          <td>{{ note.invoiceNumber || "—" }}</td>
+          <td class="font-semibold">{{ note.customerName }}</td>
+          <td>{{ note.issueDate | date: "yyyy-MM-dd" }}</td>
+          <td class="text-center">
+            <app-status-badge [status]="note.status"></app-status-badge>
+          </td>
+          <td class="text-right font-bold">
+            {{ note.currency }} {{ note.totalCredit | number: "1.2-2" }}
+          </td>
+          <td class="text-right">
+            {{ note.currency }} {{ note.remainingCredit | number: "1.2-2" }}
+          </td>
+          <td class="text-center">
+            <button
+              type="button"
+              class="data-grid-row-action"
+              [attr.aria-expanded]="expandedCreditNoteId() === note.id"
+              [attr.aria-label]="
+                (expandedCreditNoteId() === note.id ? 'Hide ' : 'View ') +
+                note.creditNoteNumber +
+                ' details'
+              "
+              [title]="
+                expandedCreditNoteId() === note.id
+                  ? 'Hide details'
+                  : 'View details'
+              "
+              (click)="toggleDetails(note.id)"
+            >
+              <svg lucideEye class="h-4 w-4" aria-hidden="true"></svg>
+            </button>
+          </td>
+        </tr>
+        @if (expandedCreditNoteId() === note.id) {
+          <tr class="data-grid-detail-row">
+            <td colspan="8">
+              <div class="grid gap-2 sm:grid-cols-3">
+                <span
+                  ><strong>Reason:</strong> {{ note.reason | titlecase }}</span
+                >
+                <span
+                  ><strong>Applied:</strong> {{ note.currency }}
+                  {{ note.amountApplied | number: "1.2-2" }}</span
+                >
+                <span
+                  ><strong>Tax:</strong> {{ note.currency }}
+                  {{ note.taxTotal | number: "1.2-2" }}</span
+                >
+              </div>
+              @if (note.notes) {
+                <p class="mt-2">{{ note.notes }}</p>
+              }
+            </td>
+          </tr>
+        }
+      } @empty {
+        <tr>
+          <td
+            colspan="8"
+            class="py-10 text-center text-slate-500 dark:text-slate-400"
+          >
+            No credit notes match your filters.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</app-data-grid-shell>

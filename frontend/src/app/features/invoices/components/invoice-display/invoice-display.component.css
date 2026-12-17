@@ -1,0 +1,16 @@
+/* Custom printable styles for Invoice Display */
+.invoice-paper {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}

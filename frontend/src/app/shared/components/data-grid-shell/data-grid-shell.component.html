@@ -1,0 +1,61 @@
+<section class="theme-grid data-grid-view space-y-6">
+  <header class="data-grid-heading flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <h1 class="flex items-center gap-2 text-xl font-bold">
+        <ng-content select="[grid-title-icon]"></ng-content>
+        {{ title }}
+      </h1>
+      <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ description }}</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <ng-content select="[grid-actions]"></ng-content>
+      <button type="button" class="data-grid-button data-grid-button-secondary" (click)="exportRequested.emit()">
+        <svg lucideDownload class="h-4 w-4" aria-hidden="true"></svg>
+        <span>{{ exportLabel }}</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="data-grid-toolbar grid grid-cols-1 gap-3 md:grid-cols-4">
+    <label class="data-grid-search md:col-span-2">
+      <svg lucideSearch class="h-4 w-4 shrink-0" aria-hidden="true"></svg>
+      <input
+        type="search"
+        [ngModel]="searchTerm"
+        (ngModelChange)="searchTermChange.emit($event)"
+        [placeholder]="searchPlaceholder"
+        [attr.aria-label]="searchPlaceholder"
+      />
+    </label>
+    @if (statusOptions.length) {
+      <select
+        class="data-grid-select"
+        [ngModel]="statusFilter"
+        (ngModelChange)="statusFilterChange.emit($event)"
+        aria-label="Filter by status"
+      >
+        @for (option of statusOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    }
+  </div>
+
+  <div class="data-grid-card">
+    <div class="overflow-x-auto">
+      <ng-content></ng-content>
+    </div>
+    <footer class="data-grid-pagination flex items-center justify-between gap-4 border-t px-4 py-3 text-xs">
+      <span>Showing {{ resultCount }} {{ resultCount === 1 ? 'record' : 'records' }}</span>
+      <div class="flex items-center gap-2">
+        <span>Page {{ page }} of {{ totalPages }}</span>
+        <button type="button" class="data-grid-page-button" aria-label="Previous page" [disabled]="page <= 1" (click)="previousPage()">
+          <svg lucideChevronLeft class="h-4 w-4" aria-hidden="true"></svg>
+        </button>
+        <button type="button" class="data-grid-page-button" aria-label="Next page" [disabled]="page >= totalPages" (click)="nextPage()">
+          <svg lucideChevronRight class="h-4 w-4" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+</section>

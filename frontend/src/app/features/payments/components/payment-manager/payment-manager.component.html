@@ -1,0 +1,163 @@
+<div id="payments-view" class="theme-grid space-y-6">
+  <!-- Top Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h2
+        class="text-xl font-bold flex items-center space-x-2"
+        [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+      >
+        <svg
+          lucideCreditCard
+          class="w-5 h-5 text-blue-600 dark:text-blue-400"
+        ></svg>
+        <span>Payments & Collections Ledger</span>
+      </h2>
+      <p
+        class="text-xs"
+        [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+      >
+        Audit history of credit card, bank wire, Stripe, and check settlements
+      </p>
+    </div>
+
+    <button
+      (click)="exportCsv()"
+      class="px-4 py-2 border font-semibold text-xs rounded-xl shadow transition-colors flex items-center space-x-1.5"
+      [ngClass]="
+        isLight()
+          ? 'bg-white hover:bg-slate-50 text-slate-700 border-slate-300'
+          : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+      "
+    >
+      <svg lucideDownload class="w-4 h-4"></svg>
+      <span>Export Ledger CSV</span>
+    </button>
+  </div>
+
+  <!-- Search Bar -->
+  <div
+    class="border rounded-2xl p-4 shadow-sm transition-colors"
+    [ngClass]="
+      isLight()
+        ? 'bg-white border-slate-200 text-slate-800'
+        : 'bg-slate-900 border-slate-800 text-white'
+    "
+  >
+    <div class="relative">
+      <svg
+        lucideSearch
+        class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+      ></svg>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Search by payment #, invoice #, client, or payment method..."
+        class="w-full border rounded-xl pl-9 pr-3 py-2 text-xs focus:outline-none focus:border-blue-500"
+        [ngClass]="
+          isLight()
+            ? 'bg-slate-50 border-slate-200 text-slate-800 placeholder-slate-400'
+            : 'bg-slate-800 border-slate-700 text-white placeholder-slate-400'
+        "
+      />
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div
+    class="border rounded-2xl overflow-hidden shadow-sm text-xs transition-colors"
+    [ngClass]="
+      isLight()
+        ? 'bg-white border-slate-200 text-slate-800'
+        : 'bg-slate-900 border-slate-800 text-white'
+    "
+  >
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead
+          class="uppercase font-bold text-[11px] border-b"
+          [ngClass]="
+            isLight()
+              ? 'bg-slate-100 text-slate-600 border-slate-200'
+              : 'bg-slate-800/80 text-slate-400 border-slate-800'
+          "
+        >
+          <tr>
+            <th class="p-3.5">Payment #</th>
+            <th class="p-3.5">Invoice #</th>
+            <th class="p-3.5">Customer</th>
+            <th class="p-3.5">Date</th>
+            <th class="p-3.5">Method</th>
+            <th class="p-3.5">Reference #</th>
+            <th class="p-3.5 text-right">Amount</th>
+            <th class="p-3.5 text-center">Status</th>
+          </tr>
+        </thead>
+        <tbody
+          class="divide-y"
+          [ngClass]="isLight() ? 'divide-slate-200' : 'divide-slate-800'"
+        >
+          <tr
+            *ngFor="let p of filteredPayments()"
+            [ngClass]="
+              isLight() ? 'hover:bg-slate-50' : 'hover:bg-slate-800/50'
+            "
+          >
+            <td
+              class="p-3.5 font-mono font-bold text-blue-600 dark:text-blue-300"
+            >
+              {{ p.paymentNumber }}
+            </td>
+            <td
+              class="p-3.5 font-mono font-bold"
+              [ngClass]="isLight() ? 'text-slate-800' : 'text-slate-200'"
+            >
+              {{ p.invoiceNumber }}
+            </td>
+            <td
+              class="p-3.5 font-semibold"
+              [ngClass]="isLight() ? 'text-slate-800' : 'text-slate-200'"
+            >
+              {{ p.customerName }}
+            </td>
+            <td
+              class="p-3.5"
+              [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+            >
+              {{ p.paymentDate }}
+            </td>
+            <td class="p-3.5">
+              <span
+                class="px-2 py-0.5 rounded border font-mono text-[11px]"
+                [ngClass]="
+                  isLight()
+                    ? 'bg-slate-100 border-slate-200 text-slate-700'
+                    : 'bg-slate-800 border-slate-700 text-slate-300'
+                "
+              >
+                {{ p.paymentMethod }}
+              </span>
+            </td>
+            <td
+              class="p-3.5 font-mono"
+              [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+            >
+              {{ p.referenceNumber }}
+            </td>
+            <td
+              class="p-3.5 text-right font-bold text-emerald-600 dark:text-emerald-400"
+            >
+              ${{ p.amount | number: "1.2-2" }}
+            </td>
+            <td class="p-3.5 text-center">
+              <span
+                class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+              >
+                {{ p.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

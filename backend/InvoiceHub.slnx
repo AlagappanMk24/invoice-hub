@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/InvoiceHub.Domain/InvoiceHub.Domain.csproj" />
+    <Project Path="src/InvoiceHub.Application/InvoiceHub.Application.csproj" />
+    <Project Path="src/InvoiceHub.Infrastructure/InvoiceHub.Infrastructure.csproj" />
+    <Project Path="src/InvoiceHub.API/InvoiceHub.API.csproj" />
+  </Folder>
+</Solution>

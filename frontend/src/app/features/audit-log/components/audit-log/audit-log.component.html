@@ -1,0 +1,136 @@
+<div id="audit-log-view" class="theme-grid space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h2
+        class="text-xl font-bold flex items-center space-x-2"
+        [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+      >
+        <svg
+          lucideShield
+          class="w-5 h-5 text-blue-600 dark:text-blue-400"
+        ></svg>
+        <span>Security &amp; Compliance Audit Logs</span>
+      </h2>
+      <p
+        class="text-xs"
+        [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+      >
+        Immutable log of role changes, 2FA verifications, invoice edits, and
+        payment transactions
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="border rounded-2xl p-4 shadow-sm transition-colors"
+    [ngClass]="
+      isLight()
+        ? 'bg-white border-slate-200 text-slate-800'
+        : 'bg-slate-900 border-slate-800 text-white'
+    "
+  >
+    <div class="relative">
+      <svg
+        lucideSearch
+        class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+      ></svg>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Search audit trail by user, action, or details..."
+        class="w-full border rounded-xl pl-9 pr-3 py-2 text-xs focus:outline-none focus:border-blue-500"
+        [ngClass]="
+          isLight()
+            ? 'bg-slate-50 border-slate-300 text-slate-800 placeholder-slate-400'
+            : 'bg-slate-800 border-slate-700 text-white placeholder-slate-400'
+        "
+      />
+    </div>
+  </div>
+
+  <div
+    class="border rounded-2xl overflow-hidden shadow-sm text-xs transition-colors"
+    [ngClass]="
+      isLight()
+        ? 'bg-white border-slate-200 text-slate-800'
+        : 'bg-slate-900 border-slate-800 text-white'
+    "
+  >
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead
+          class="font-bold text-[11px] uppercase border-b"
+          [ngClass]="
+            isLight()
+              ? 'bg-slate-100 text-slate-600 border-slate-200'
+              : 'bg-slate-800/80 text-slate-400 border-slate-800'
+          "
+        >
+          <tr>
+            <th class="p-3.5">Timestamp</th>
+            <th class="p-3.5">User Email</th>
+            <th class="p-3.5">Role</th>
+            <th class="p-3.5">Action</th>
+            <th class="p-3.5">Entity</th>
+            <th class="p-3.5">IP Address</th>
+            <th class="p-3.5">Audit Details</th>
+          </tr>
+        </thead>
+        <tbody
+          class="divide-y"
+          [ngClass]="isLight() ? 'divide-slate-200' : 'divide-slate-800'"
+        >
+          <tr
+            *ngFor="let log of filteredLogs()"
+            [ngClass]="
+              isLight() ? 'hover:bg-slate-50' : 'hover:bg-slate-800/50'
+            "
+          >
+            <td
+              class="p-3.5 font-mono"
+              [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+            >
+              {{ log.timestamp }}
+            </td>
+            <td
+              class="p-3.5 font-semibold"
+              [ngClass]="isLight() ? 'text-slate-900' : 'text-slate-200'"
+            >
+              {{ log.userEmail }}
+            </td>
+            <td class="p-3.5">
+              <span
+                class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-700 dark:text-purple-300 font-mono text-[10px] font-bold"
+              >
+                {{ log.userRole }}
+              </span>
+            </td>
+            <td
+              class="p-3.5 font-mono font-bold text-blue-600 dark:text-blue-300"
+            >
+              {{ log.action }}
+            </td>
+            <td
+              class="p-3.5 font-mono"
+              [ngClass]="isLight() ? 'text-slate-700' : 'text-slate-300'"
+            >
+              {{ log.entityType }}
+            </td>
+            <td
+              class="p-3.5 font-mono"
+              [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+            >
+              {{ log.ipAddress }}
+            </td>
+            <td
+              class="p-3.5"
+              [ngClass]="isLight() ? 'text-slate-700' : 'text-slate-300'"
+            >
+              {{ log.details }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

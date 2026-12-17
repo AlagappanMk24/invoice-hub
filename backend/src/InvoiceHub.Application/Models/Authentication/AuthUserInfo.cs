@@ -1,0 +1,1 @@
+public sealed record AuthUserInfo(Guid Id, string Email, string FullName, string Role);

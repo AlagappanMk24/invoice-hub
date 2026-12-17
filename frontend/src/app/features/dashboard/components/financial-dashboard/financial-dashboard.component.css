@@ -1,0 +1,173 @@
+/* financial-dashboard.component.css */
+:host {
+  display: block;
+  /* Professional font stack — Inter first, then high-quality system fallbacks */
+  font-family:
+    "Inter",
+    "SF Pro Display",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  color: var(--text);
+}
+
+/* ---------- Typography scale & hierarchy ---------- */
+
+/* Hero title */
+.hero-banner h1 {
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem); /* 24px → 30px */
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+/* Hero body copy */
+.hero-banner p {
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--text-muted);
+  letter-spacing: 0.005em;
+}
+
+/* Card section labels (e.g. "Total Invoiced") */
+.kpi-card .kpi-label {
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+/* Primary KPI values — large, bold, tabular */
+.kpi-card .kpi-value {
+  font-size: clamp(1.2rem, 2vw, 1.575rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Secondary / supporting text inside cards */
+.kpi-card .kpi-meta {
+  font-size: 0.75rem; /* 12px */
+  font-weight: 500;
+  color: var(--text-subtle);
+  line-height: 1.5;
+}
+
+.kpi-card .kpi-meta strong {
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Micro-interactions ---------- */
+.kpi-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.25s ease,
+    background 0.2s;
+}
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.05),
+    0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+/* ---------- Hero banner ---------- */
+.hero-banner {
+  background: linear-gradient(
+    145deg,
+    var(--surface) 0%,
+    var(--surface-raised) 100%
+  );
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 16px -6px rgba(59, 130, 246, 0.3);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 20px -8px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+.btn-secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--scroll-thumb);
+}
+
+/* ---------- Badges ---------- */
+.badge-live {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.signal-badge-connected {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+.signal-badge-reconnecting {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+/* ---------- Progress bars ---------- */
+.progress-track {
+  background: var(--border);
+}
+.progress-fill-emerald {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.progress-width-78 {
+  width: 78.4%;
+}
+
+/* ---------- Tables ---------- */
+table {
+  font-variant-numeric: tabular-nums;
+}
+table th {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+table td {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}

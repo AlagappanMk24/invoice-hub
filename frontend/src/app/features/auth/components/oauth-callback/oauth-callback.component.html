@@ -1,0 +1,56 @@
+<main class="auth-shell">
+  <div class="auth-glow auth-glow-top" aria-hidden="true"></div>
+  <div class="auth-glow auth-glow-bottom" aria-hidden="true"></div>
+
+  <section class="auth-card" aria-live="polite" [attr.aria-busy]="status() === 'loading'">
+    <a class="brand" routerLink="/" aria-label="InvoiceHub landing page">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="8" y1="13" x2="16" y2="13" />
+          <line x1="8" y1="17" x2="13" y2="17" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">InvoiceHub</span>
+        <span class="brand-tag">B2B Billing</span>
+      </span>
+    </a>
+
+    <div class="status-visual" [attr.data-status]="status()" aria-hidden="true">
+      @if (status() === 'loading') {
+        <span class="status-spinner"></span>
+      } @else if (status() === 'success') {
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+      }
+    </div>
+
+    <p class="eyebrow">Secure Sign-In</p>
+    <h1>
+      @if (status() === 'error') {
+        Sign-in could not be completed
+      } @else if (status() === 'success') {
+        You’re signed in
+      } @else {
+        Completing your sign-in
+      }
+    </h1>
+
+    <p class="subtitle" [class.is-error]="status() === 'error'">{{ message() }}</p>
+
+    @if (status() === 'error') {
+      <a class="primary-button" routerLink="/login">Back to Sign In</a>
+    } @else {
+      <a class="secondary-link" routerLink="/login">Return to Sign In</a>
+    }
+  </section>
+</main>

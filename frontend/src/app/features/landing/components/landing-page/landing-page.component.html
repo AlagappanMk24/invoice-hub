@@ -1,0 +1,509 @@
+<div class="landing-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 1. Sticky Top Navbar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a
+        href="#hero"
+        class="brand"
+        (click)="scrollToSection('hero', $event)"
+        aria-label="InvoiceHub home"
+      >
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="8" y1="13" x2="16" y2="13" />
+            <line x1="8" y1="17" x2="13" y2="17" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">InvoiceHub</span>
+          <span class="brand-tag">B2B Billing</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        @for (link of navLinks; track link.id) {
+          <a
+            [href]="'#' + link.id"
+            class="nav-link"
+            (click)="scrollToSection(link.id, $event)"
+          >
+            {{ link.label }}
+          </a>
+        }
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary" (click)="onSignIn()">
+          Sign In
+        </button>
+        <button type="button" class="btn btn-primary" (click)="onGetStarted('growth')">
+          Start Free Trial
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-controls="mobile-nav-drawer"
+        [attr.aria-label]="mobileMenuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+      >
+        @if (mobileMenuOpen()) {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        }
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    @if (mobileMenuOpen()) {
+      <div id="mobile-nav-drawer" class="mobile-drawer">
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          @for (link of navLinks; track link.id) {
+            <a
+              [href]="'#' + link.id"
+              class="mobile-nav-link"
+              (click)="scrollToSection(link.id, $event)"
+            >
+              {{ link.label }}
+            </a>
+          }
+        </nav>
+        <div class="mobile-drawer-actions">
+          <button type="button" class="btn btn-secondary btn-block" (click)="onSignIn()">
+            Sign In
+          </button>
+          <button type="button" class="btn btn-primary btn-block" (click)="onGetStarted('growth')">
+            Start Free Trial
+          </button>
+        </div>
+      </div>
+    }
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Built for modern B2B finance teams</span>
+          </div>
+
+          <h1 class="hero-title">
+            Send smarter B2B invoices.
+            <span class="hero-title-accent">Get paid faster.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            InvoiceHub unifies automated recurring billing, line-item and invoice-level tax rules,
+            and real-time payment tracking in one fast, audit-ready workspace.
+          </p>
+
+          <div class="hero-ctas">
+            <button
+              type="button"
+              class="btn btn-primary btn-lg"
+              (click)="onGetStarted('growth')"
+            >
+              <span>Start Free Trial</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-lg"
+              (click)="onSignIn()"
+            >
+              Sign In to Workspace
+            </button>
+          </div>
+
+          <ul class="trust-list" aria-label="Platform highlights">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>14-day free trial</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>No credit card required</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Multi-currency &amp; tax ready</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Preview Card -->
+        <div class="hero-preview-wrap">
+          <div class="preview-card" aria-label="Interactive invoice preview">
+            <div class="preview-card-header">
+              <div>
+                <p class="preview-eyebrow">Live Billing Snapshot</p>
+                <h2 class="preview-heading">Receivables Control</h2>
+              </div>
+
+              <div class="cycle-pills" role="group" aria-label="Preview billing frequency">
+                <button
+                  type="button"
+                  class="cycle-pill"
+                  [class.is-active]="billingCycle() === 'monthly'"
+                  [attr.aria-pressed]="billingCycle() === 'monthly'"
+                  (click)="setBillingCycle('monthly')"
+                >
+                  Monthly
+                </button>
+                <button
+                  type="button"
+                  class="cycle-pill"
+                  [class.is-active]="billingCycle() === 'annual'"
+                  [attr.aria-pressed]="billingCycle() === 'annual'"
+                  (click)="setBillingCycle('annual')"
+                >
+                  Annual
+                </button>
+              </div>
+            </div>
+
+            <!-- Sample Invoice Tabs -->
+            <div class="preview-tabs" role="tablist" aria-label="Sample invoice statuses">
+              @for (item of previewInvoices; track item.id; let idx = $index) {
+                <button
+                  type="button"
+                  role="tab"
+                  class="preview-tab"
+                  [class.is-active]="activePreviewIndex() === idx"
+                  [attr.aria-selected]="activePreviewIndex() === idx"
+                  (click)="selectPreviewInvoice(idx)"
+                >
+                  <span class="preview-tab-code">{{ item.number }}</span>
+                  <span class="status-chip" [attr.data-tone]="item.statusTone">
+                    {{ item.status }}
+                  </span>
+                </button>
+              }
+            </div>
+
+            <!-- Selected Invoice Details -->
+            <div class="preview-detail-panel" role="tabpanel">
+              <div class="preview-detail-top">
+                <div>
+                  <span class="preview-client-label">Billed Account</span>
+                  <p class="preview-client-name">{{ activePreviewInvoice().client }}</p>
+                </div>
+                <span class="status-chip status-chip-lg" [attr.data-tone]="activePreviewInvoice().statusTone">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  {{ activePreviewInvoice().status }}
+                </span>
+              </div>
+
+              <div class="preview-amount-row">
+                <div>
+                  <span class="preview-client-label">
+                    {{ billingCycle() === 'annual' ? 'Annual Contract Value' : 'Monthly Invoice Total' }}
+                  </span>
+                  <p class="preview-amount">
+                    {{ activePreviewInvoice().currency }}
+                    {{ activePreviewAmount() | number: '1.2-2' }}
+                  </p>
+                </div>
+                <span class="preview-savings-badge">
+                  {{ billingCycle() === 'annual' ? '20% Annual Plan Discount' : 'Standard Monthly Rate' }}
+                </span>
+              </div>
+
+              <div class="preview-meta-grid">
+                <div class="preview-meta-box">
+                  <span class="preview-meta-label">Activity</span>
+                  <strong class="preview-meta-value">{{ activePreviewInvoice().dueLabel }}</strong>
+                </div>
+                <div class="preview-meta-box">
+                  <span class="preview-meta-label">Payment Rail</span>
+                  <strong class="preview-meta-value">{{ activePreviewInvoice().paymentRail }}</strong>
+                </div>
+                <div class="preview-meta-box">
+                  <span class="preview-meta-label">Tax Rule</span>
+                  <strong class="preview-meta-value">{{ activePreviewInvoice().taxLabel }}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Feature Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Platform Capabilities</span>
+          <h2 class="section-title">Everything your finance stack needs to bill with confidence</h2>
+          <p class="section-subtitle">
+            Eliminate manual follow-ups and fragile spreadsheets with workflows engineered for B2B accuracy.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          @for (feature of features; track feature.id) {
+            <article class="feature-card">
+              <div class="feature-icon" [attr.data-accent]="feature.accent" aria-hidden="true">
+                @switch (feature.id) {
+                  @case ('automated-billing') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="23 4 23 10 17 10" />
+                      <polyline points="1 20 1 14 7 14" />
+                      <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                    </svg>
+                  }
+                  @case ('realtime-tracking') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                  }
+                  @case ('multi-currency') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="2" y1="12" x2="22" y2="12" />
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                  }
+                  @case ('payment-reminders') {
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                    </svg>
+                  }
+                }
+              </div>
+
+              <h3 class="feature-title">{{ feature.title }}</h3>
+              <p class="feature-description">{{ feature.description }}</p>
+
+              <div class="feature-metric" [attr.data-accent]="feature.accent">
+                <span>{{ feature.metric }}</span>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How It Works -->
+    <section id="how-it-works" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">How It Works</span>
+          <h2 class="section-title">From workspace setup to settled funds in three steps</h2>
+          <p class="section-subtitle">
+            Go live in minutes without engineering bottlenecks or manual accounting workarounds.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          @for (step of steps; track step.number) {
+            <li class="step-card">
+              <div class="step-top">
+                <span class="step-number">{{ step.number }}</span>
+                <span class="step-badge">{{ step.highlight }}</span>
+              </div>
+              <h3 class="step-title">{{ step.title }}</h3>
+              <p class="step-description">{{ step.description }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Pricing / Plan Highlights -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Transparent Pricing</span>
+          <h2 class="section-title">Predictable plans that scale with your revenue</h2>
+          <p class="section-subtitle">
+            Start with a 14-day free trial. Upgrade, downgrade, or switch billing cycles anytime.
+          </p>
+
+          <!-- Interactive Billing Period Toggle -->
+          <div class="billing-toggle-wrap">
+            <div class="billing-toggle" role="group" aria-label="Billing period">
+              <button
+                type="button"
+                class="billing-option"
+                [class.is-active]="billingCycle() === 'monthly'"
+                [attr.aria-pressed]="billingCycle() === 'monthly'"
+                (click)="setBillingCycle('monthly')"
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                class="billing-option"
+                [class.is-active]="billingCycle() === 'annual'"
+                [attr.aria-pressed]="billingCycle() === 'annual'"
+                (click)="setBillingCycle('annual')"
+              >
+                <span>Annual</span>
+                <span class="save-badge">Save 20%</span>
+              </button>
+            </div>
+            <p class="billing-helper" aria-live="polite">{{ billingSavingsText() }}</p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          @for (plan of pricingPlans(); track plan.id) {
+            <article class="pricing-card" [class.is-recommended]="plan.recommended">
+              @if (plan.recommended) {
+                <div class="recommended-ribbon">Most Popular</div>
+              }
+
+              <div class="pricing-card-head">
+                <h3 class="plan-name">{{ plan.name }}</h3>
+                <p class="plan-tagline">{{ plan.tagline }}</p>
+              </div>
+
+              <div class="plan-price-row">
+                <span class="plan-price">{{ plan.priceLabel }}</span>
+                <span class="plan-period">{{ plan.periodLabel }}</span>
+              </div>
+              <p class="plan-annual-note">{{ plan.annualNote }}</p>
+
+              <button
+                type="button"
+                class="btn btn-block"
+                [class.btn-primary]="plan.recommended"
+                [class.btn-secondary]="!plan.recommended"
+                (click)="onGetStarted(plan.id)"
+              >
+                {{ plan.ctaLabel }}
+              </button>
+
+              <ul class="plan-features">
+                @for (item of plan.features; track item) {
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>{{ item }}</span>
+                  </li>
+                }
+              </ul>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Final CTA Banner -->
+    <section class="cta-banner-section" aria-labelledby="final-cta-heading">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner-copy">
+            <span class="cta-banner-eyebrow">Ready in 3 minutes</span>
+            <h2 id="final-cta-heading" class="cta-banner-title">
+              Accelerate your B2B cash flow with InvoiceHub
+            </h2>
+            <p class="cta-banner-subtitle">
+              Launch your billing workspace, automate tax &amp; discount policies, and collect payments faster today.
+            </p>
+          </div>
+          <div class="cta-banner-actions">
+            <button type="button" class="btn btn-emerald btn-lg" (click)="onGetStarted('growth')">
+              Start Free Trial
+            </button>
+            <button type="button" class="btn btn-ghost-light btn-lg" (click)="onSignIn()">
+              Sign In
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="brand" (click)="scrollToSection('hero', $event)">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="13" y2="17" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">InvoiceHub</span>
+            <span class="brand-tag">B2B Billing</span>
+          </span>
+        </a>
+        <p class="footer-summary">
+          Modern B2B invoicing, recurring billing, and receivables telemetry built for reliable finance teams.
+        </p>
+      </div>
+
+      <div class="footer-columns">
+        @for (col of footerColumns; track col.heading) {
+          <div class="footer-col">
+            <h3 class="footer-col-heading">{{ col.heading }}</h3>
+            <ul class="footer-links">
+              @for (link of col.links; track link.label) {
+                <li>
+                  @if (link.targetId) {
+                    <a
+                      [href]="'#' + link.targetId"
+                      (click)="scrollToSection(link.targetId, $event)"
+                    >
+                      {{ link.label }}
+                    </a>
+                  } @else if (link.action === 'signin') {
+                    <button type="button" class="footer-link-btn" (click)="onSignIn()">
+                      {{ link.label }}
+                    </button>
+                  } @else {
+                    <button type="button" class="footer-link-btn" (click)="onGetStarted('growth')">
+                      {{ link.label }}
+                    </button>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; {{ currentYear }} InvoiceHub Inc. All rights reserved.</p>
+      <p class="footer-security">Enterprise TLS Encryption &amp; Audit Logging</p>
+    </div>
+  </footer>
+</div>

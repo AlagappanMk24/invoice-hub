@@ -1,0 +1,8 @@
+/* Custom CSS styling for invoice list component */
+:host {
+  display: block;
+}
+
+table th, table td {
+  vertical-align: middle;
+}

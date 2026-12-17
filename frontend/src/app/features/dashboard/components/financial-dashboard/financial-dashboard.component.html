@@ -1,0 +1,938 @@
+<div
+  id="financial-dashboard-view"
+  #dashboardRoot
+  class="theme-grid space-y-6 pb-4"
+>
+  <!-- ============ EXECUTIVE HERO BANNER ============ -->
+  <section
+    class="hero-banner relative overflow-hidden rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm transition-colors"
+  >
+    <div
+      class="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-blue-200/20 blur-3xl"
+    ></div>
+    <div
+      class="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-indigo-200/20 blur-3xl"
+    ></div>
+
+    <div
+      class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6"
+    >
+      <!-- Left: title & badges -->
+      <div class="space-y-3 max-w-2xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-semibold text-[11px] tracking-wider uppercase"
+          >
+            <svg
+              class="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 3v1m0 16v1m-9-9h1m16 0h1m-2.636-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707"
+              />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Executive Billing Suite</span>
+          </span>
+
+          <span
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border badge-live tracking-wide"
+          >
+            <span class="relative flex h-2 w-2">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+              ></span>
+              <span
+                class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"
+              ></span>
+            </span>
+            <span>SignalR Live Telemetry</span>
+          </span>
+        </div>
+
+        <h1
+          class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900"
+        >
+          Billing Lifecycle Performance
+        </h1>
+
+        <p
+          class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal"
+        >
+          Welcome back,
+          <span class="font-semibold text-slate-900">Alexandra Chen</span>.
+          Track real-time invoicing velocity, collection efficiency, and
+          receivables health across your portfolio.
+        </p>
+      </div>
+
+      <!-- Right: actions & snapshot -->
+      <div
+        class="flex flex-col sm:flex-row xl:flex-col items-stretch sm:items-center xl:items-end gap-3 shrink-0"
+      >
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            class="btn-primary px-4 py-2.5 text-white font-semibold text-xs rounded-xl transition-all duration-200 flex items-center space-x-2 tracking-wide"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="16" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+            </svg>
+            <span>Create Invoice</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn-secondary px-3.5 py-2.5 text-xs font-semibold rounded-xl transition-all duration-200 flex items-center space-x-1.5 tracking-wide"
+          >
+            <svg
+              class="w-4 h-4 text-emerald-600"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+            <span>View Ledger</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn-secondary px-3.5 py-2.5 text-xs font-semibold rounded-xl transition-all duration-200 flex items-center space-x-1.5 tracking-wide"
+          >
+            <svg
+              class="w-4 h-4 text-blue-600"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+
+        <div
+          class="flex items-center justify-between sm:justify-end gap-4 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 font-medium"
+        >
+          <span>
+            Portfolio:
+            <strong class="text-slate-900 tabular-nums font-bold">24</strong>
+            invoices
+          </span>
+          <span class="h-3 w-px bg-slate-300"></span>
+          <span>
+            Collected:
+            <strong class="text-emerald-600 tabular-nums font-bold"
+              >78.4%</strong
+            >
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ============ KPI CARDS ============ -->
+  <section
+    class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5"
+  >
+    <!-- Card 1: Total Invoiced -->
+    <div
+      class="kpi-card group relative overflow-hidden border border-slate-200 rounded-2xl p-5 shadow-sm transition-all duration-300 bg-white"
+    >
+      <div
+        class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500"
+      ></div>
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="kpi-label">Total Invoiced</span>
+          <div class="mt-2">
+            <span class="kpi-value text-slate-900">$284,560.00</span>
+          </div>
+        </div>
+        <div
+          class="p-2.5 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 text-blue-600 ring-1 ring-blue-200/60 shrink-0"
+        >
+          <svg
+            class="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+          </svg>
+        </div>
+      </div>
+      <div
+        class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between kpi-meta"
+      >
+        <span
+          class="inline-flex items-center text-emerald-600 font-semibold text-xs tracking-wide"
+        >
+          <svg
+            class="w-3.5 h-3.5 mr-1"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="23 6 13.5 15.5 8 10 1 18" />
+            <polyline points="17 6 23 6 23 12" />
+          </svg>
+          24 total
+        </span>
+        <span class="tabular-nums">Avg <strong>$11,857</strong></span>
+      </div>
+    </div>
+
+    <!-- Card 2: Collected Revenue -->
+    <div
+      class="kpi-card group relative overflow-hidden border border-slate-200 rounded-2xl p-5 shadow-sm transition-all duration-300 bg-white"
+    >
+      <div
+        class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500"
+      ></div>
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="kpi-label">Collected Revenue</span>
+          <div class="mt-2">
+            <span class="kpi-value text-slate-900">$223,180.50</span>
+          </div>
+        </div>
+        <div
+          class="p-2.5 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-600 ring-1 ring-emerald-200/60 shrink-0"
+        >
+          <svg
+            class="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+        </div>
+      </div>
+      <div class="mt-3.5 space-y-1.5">
+        <div class="h-1.5 w-full rounded-full overflow-hidden progress-track">
+          <div
+            class="h-full rounded-full progress-fill-emerald transition-all duration-700 progress-width-78"
+          ></div>
+        </div>
+        <div class="flex items-center justify-between kpi-meta">
+          <span
+            >Rate:
+            <strong class="text-emerald-600 tabular-nums font-bold"
+              >78.4%</strong
+            ></span
+          >
+          <span class="tabular-nums font-semibold">18 payments</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Balance Outstanding -->
+    <div
+      class="kpi-card group relative overflow-hidden border border-slate-200 rounded-2xl p-5 shadow-sm transition-all duration-300 bg-white"
+    >
+      <div
+        class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 to-orange-500"
+      ></div>
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="kpi-label">Balance Outstanding</span>
+          <div class="mt-2">
+            <span class="kpi-value text-amber-600">$61,379.50</span>
+          </div>
+        </div>
+        <div
+          class="p-2.5 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 text-amber-600 ring-1 ring-amber-200/60 shrink-0"
+        >
+          <svg
+            class="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </div>
+      </div>
+      <div
+        class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between kpi-meta"
+      >
+        <span class="tabular-nums">21.6% open balance</span>
+        <strong class="text-slate-700 font-bold tabular-nums"
+          >12 clients</strong
+        >
+      </div>
+    </div>
+
+    <!-- Card 4: Overdue Balance -->
+    <div
+      class="kpi-card group relative overflow-hidden border border-slate-200 rounded-2xl p-5 shadow-sm transition-all duration-300 bg-white"
+    >
+      <div
+        class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-rose-500 to-pink-500"
+      ></div>
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="kpi-label">Overdue Balance</span>
+          <div class="mt-2">
+            <span class="kpi-value text-rose-600">$12,450.00</span>
+          </div>
+        </div>
+        <div
+          class="p-2.5 rounded-xl bg-gradient-to-br from-rose-50 to-pink-50 text-rose-600 ring-1 ring-rose-200/60 shrink-0"
+        >
+          <svg
+            class="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+            />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </div>
+      </div>
+      <div
+        class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between"
+      >
+        <span
+          class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-rose-50 text-rose-700 border border-rose-200"
+        >
+          3 past terms
+        </span>
+        <button
+          type="button"
+          class="font-semibold text-xs text-blue-600 hover:text-blue-800 inline-flex items-center gap-0.5 tracking-wide"
+        >
+          <span>Review</span>
+          <svg
+            class="w-3.5 h-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="7 17 17 7" />
+            <polyline points="7 7 17 7 17 17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Operational Pulse Strip -->
+  <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <button
+      type="button"
+      (click)="goToRecurring()"
+      class="text-left border rounded-2xl p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex items-center justify-between gap-4"
+      [ngClass]="
+        isLight()
+          ? 'bg-white border-slate-200/80 hover:border-indigo-300'
+          : 'bg-slate-900 border-slate-800 hover:border-indigo-700'
+      "
+    >
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-500 shrink-0">
+          <svg lucideRepeat class="w-5 h-5"></svg>
+        </div>
+        <div class="min-w-0">
+          <p
+            class="text-xs font-medium truncate"
+            [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+          >
+            Active Recurring Billing
+          </p>
+          <p
+            class="text-base font-bold tabular-nums truncate"
+            [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+          >
+            {{ getActiveRecurringCount() }} Schedules · ${{
+              getMonthlyRecurringTotal() | number: "1.0-0"
+            }}
+          </p>
+        </div>
+      </div>
+      <svg lucideArrowUpRight class="w-4 h-4 text-slate-400 shrink-0"></svg>
+    </button>
+
+    <button
+      type="button"
+      (click)="goToCustomers()"
+      class="text-left border rounded-2xl p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex items-center justify-between gap-4"
+      [ngClass]="
+        isLight()
+          ? 'bg-white border-slate-200/80 hover:border-blue-300'
+          : 'bg-slate-900 border-slate-800 hover:border-blue-700'
+      "
+    >
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="p-2.5 rounded-xl bg-blue-500/10 text-blue-500 shrink-0">
+          <svg lucideUsers class="w-5 h-5"></svg>
+        </div>
+        <div class="min-w-0">
+          <p
+            class="text-xs font-medium truncate"
+            [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+          >
+            Customer Directory
+          </p>
+          <p
+            class="text-base font-bold tabular-nums truncate"
+            [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+          >
+            {{ state().customers.length }} Active Accounts
+          </p>
+        </div>
+      </div>
+      <svg lucideArrowUpRight class="w-4 h-4 text-slate-400 shrink-0"></svg>
+    </button>
+
+    <button
+      type="button"
+      (click)="goToPayments()"
+      class="text-left border rounded-2xl p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md flex items-center justify-between gap-4"
+      [ngClass]="
+        isLight()
+          ? 'bg-white border-slate-200/80 hover:border-teal-300'
+          : 'bg-slate-900 border-slate-800 hover:border-teal-700'
+      "
+    >
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="p-2.5 rounded-xl bg-teal-500/10 text-teal-500 shrink-0">
+          <svg lucideCreditCard class="w-5 h-5"></svg>
+        </div>
+        <div class="min-w-0">
+          <p
+            class="text-xs font-medium truncate"
+            [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+          >
+            Recorded Settlements
+          </p>
+          <p
+            class="text-base font-bold tabular-nums truncate"
+            [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+          >
+            {{ state().payments.length }} Transactions
+          </p>
+        </div>
+      </div>
+      <svg lucideArrowUpRight class="w-4 h-4 text-slate-400 shrink-0"></svg>
+    </button>
+  </section>
+
+  <!-- Visualizations Grid -->
+  <section class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <!-- Revenue Performance Chart -->
+    <div
+      class="xl:col-span-2 border rounded-2xl p-5 sm:p-6 shadow-sm transition-colors flex flex-col"
+      [ngClass]="
+        isLight()
+          ? 'bg-white border-slate-200/80 text-slate-800'
+          : 'bg-slate-900 border-slate-800 text-white'
+      "
+    >
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5"
+      >
+        <div>
+          <h3
+            class="text-base font-bold flex items-center space-x-2"
+            [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+          >
+            <span class="p-1.5 rounded-lg bg-blue-500/10 text-blue-500">
+              <svg lucideChartColumn class="w-4 h-4"></svg>
+            </span>
+            <span>Invoiced vs Collected Revenue</span>
+          </h3>
+          <p
+            class="text-xs mt-0.5"
+            [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+          >
+            Monthly cash-flow comparison across the fiscal year
+          </p>
+        </div>
+
+        <!-- Bar / Area Trend Switcher -->
+        <div
+          class="inline-flex p-1 rounded-xl border self-start sm:self-auto"
+          [ngClass]="
+            isLight()
+              ? 'bg-slate-100 border-slate-200'
+              : 'bg-slate-800/80 border-slate-700'
+          "
+        >
+          <button
+            type="button"
+            (click)="setChartMode('bar')"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+            [ngClass]="
+              chartMode() === 'bar'
+                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
+                : isLight()
+                  ? 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-400 hover:text-white'
+            "
+          >
+            <svg lucideChartColumn class="w-3.5 h-3.5"></svg>
+            <span>Bar</span>
+          </button>
+          <button
+            type="button"
+            (click)="setChartMode('line')"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+            [ngClass]="
+              chartMode() === 'line'
+                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
+                : isLight()
+                  ? 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-400 hover:text-white'
+            "
+          >
+            <svg lucideChartLine class="w-3.5 h-3.5"></svg>
+            <span>Trend</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="h-72 sm:h-80 w-full min-w-0">
+        <div
+          echarts
+          [options]="chartOptions"
+          class="h-full w-full"
+          (chartInit)="onChartInit($event)"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Invoice Status Distribution Donut + Breakdown -->
+    <div
+      class="border rounded-2xl p-5 sm:p-6 shadow-sm transition-colors flex flex-col justify-between"
+      [ngClass]="
+        isLight()
+          ? 'bg-white border-slate-200/80 text-slate-800'
+          : 'bg-slate-900 border-slate-800 text-white'
+      "
+    >
+      <div>
+        <h3
+          class="text-base font-bold flex items-center space-x-2"
+          [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+        >
+          <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-500">
+            <svg lucideChartPie class="w-4 h-4"></svg>
+          </span>
+          <span>Status Distribution</span>
+        </h3>
+        <p
+          class="text-xs mt-0.5"
+          [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+        >
+          Portfolio health by settlement state
+        </p>
+      </div>
+
+      <div class="h-52 w-full my-2 min-w-0">
+        <div
+          echarts
+          [options]="pieChartOptions"
+          class="h-full w-full"
+          (chartInit)="onPieChartInit($event)"
+        ></div>
+      </div>
+
+      <!-- Status Breakdown List -->
+      <div
+        class="space-y-2.5 pt-2 border-t"
+        [ngClass]="isLight() ? 'border-slate-100' : 'border-slate-800'"
+      >
+        @for (item of getStatusChartData(); track item.name) {
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="flex items-center gap-2 font-medium">
+                <span
+                  class="w-2.5 h-2.5 rounded-full shrink-0"
+                  [style.background]="item.color"
+                ></span>
+                <span
+                  [ngClass]="isLight() ? 'text-slate-700' : 'text-slate-300'"
+                >
+                  {{ item.name }}
+                </span>
+              </span>
+              <span class="flex items-center gap-2 tabular-nums">
+                <span
+                  class="font-semibold"
+                  [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+                >
+                  ${{ item.amount | number: "1.0-0" }}
+                </span>
+                <span
+                  class="text-[11px] px-1.5 py-0.5 rounded-md font-semibold"
+                  [ngClass]="
+                    isLight()
+                      ? 'bg-slate-100 text-slate-600'
+                      : 'bg-slate-800 text-slate-300'
+                  "
+                >
+                  {{ item.value }} ({{ item.percent }}%)
+                </span>
+              </span>
+            </div>
+            <div
+              class="h-1.5 w-full rounded-full overflow-hidden"
+              [ngClass]="isLight() ? 'bg-slate-100' : 'bg-slate-800'"
+            >
+              <div
+                class="h-full rounded-full transition-all duration-500"
+                [style.width.%]="item.percent"
+                [style.background]="item.color"
+              ></div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Grid: High-Value Invoices + SignalR Event Stream -->
+  <section class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <!-- Top High-Value Invoices -->
+    <div
+      class="xl:col-span-2 border rounded-2xl p-5 sm:p-6 shadow-sm transition-colors"
+      [ngClass]="
+        isLight()
+          ? 'bg-white border-slate-200/80 text-slate-800'
+          : 'bg-slate-900 border-slate-800 text-white'
+      "
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h3
+            class="text-base font-bold flex items-center gap-2"
+            [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+          >
+            <span class="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-500">
+              <svg lucideFileText class="w-4 h-4"></svg>
+            </span>
+            <span>Top High-Value Invoices</span>
+          </h3>
+          <p
+            class="text-xs mt-0.5"
+            [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+          >
+            Largest billing accounts ranked by invoice total
+          </p>
+        </div>
+
+        <button
+          type="button"
+          (click)="viewAllInvoices()"
+          class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors inline-flex items-center space-x-1"
+          [ngClass]="
+            isLight()
+              ? 'bg-blue-50 text-blue-600 hover:bg-blue-100'
+              : 'bg-blue-500/15 text-blue-400 hover:bg-blue-500/25'
+          "
+        >
+          <span>View All ({{ state().invoices.length }})</span>
+          <svg lucideArrowUpRight class="w-3.5 h-3.5"></svg>
+        </button>
+      </div>
+
+      <!-- Desktop/Tablet Table -->
+      <div class="hidden sm:block overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead
+            class="uppercase font-semibold text-[11px]"
+            [ngClass]="
+              isLight()
+                ? 'bg-slate-50 text-slate-500 border-y border-slate-200/80'
+                : 'bg-slate-800/60 text-slate-400 border-y border-slate-800'
+            "
+          >
+            <tr>
+              <th class="py-3 px-3">Invoice</th>
+              <th class="py-3 px-3">Customer</th>
+              <th class="py-3 px-3">Due Date</th>
+              <th class="py-3 px-3 text-right">Amount</th>
+              <th class="py-3 px-3 text-center">Status</th>
+              <th class="py-3 px-3 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody
+            class="divide-y"
+            [ngClass]="isLight() ? 'divide-slate-100' : 'divide-slate-800'"
+          >
+            @for (inv of getTopInvoices(); track inv.id) {
+              <tr
+                class="transition-colors"
+                [ngClass]="
+                  isLight() ? 'hover:bg-slate-50/90' : 'hover:bg-slate-800/40'
+                "
+              >
+                <td class="py-3.5 px-3">
+                  <span
+                    class="font-mono font-semibold text-xs px-2 py-1 rounded-lg"
+                    [ngClass]="
+                      isLight()
+                        ? 'bg-blue-50 text-blue-700'
+                        : 'bg-blue-500/15 text-blue-300'
+                    "
+                  >
+                    {{ inv.invoiceNumber }}
+                  </span>
+                </td>
+                <td class="py-3.5 px-3">
+                  <div class="flex items-center gap-2.5">
+                    <span
+                      class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0"
+                      [ngClass]="
+                        isLight()
+                          ? 'bg-indigo-100 text-indigo-700'
+                          : 'bg-indigo-500/20 text-indigo-300'
+                      "
+                    >
+                      {{ getInitials(inv.customerName) }}
+                    </span>
+                    <span
+                      class="font-semibold truncate max-w-[180px]"
+                      [ngClass]="
+                        isLight() ? 'text-slate-800' : 'text-slate-200'
+                      "
+                    >
+                      {{ inv.customerName }}
+                    </span>
+                  </div>
+                </td>
+                <td
+                  class="py-3.5 px-3 whitespace-nowrap"
+                  [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+                >
+                  {{ inv.dueDate | date: "MMM d, y" }}
+                </td>
+                <td
+                  class="py-3.5 px-3 text-right font-bold tabular-nums whitespace-nowrap"
+                  [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+                >
+                  ${{ inv.grandTotal | number: "1.2-2" }}
+                </td>
+                <td class="py-3.5 px-3 text-center whitespace-nowrap">
+                  <span [ngClass]="getStatusClass(inv.status)">
+                    <span
+                      class="w-1.5 h-1.5 rounded-full"
+                      [ngClass]="getStatusDotClass(inv.status)"
+                    ></span>
+                    <span>{{ inv.status.replace("_", " ") }}</span>
+                  </span>
+                </td>
+                <td class="py-3.5 px-3 text-right">
+                  <button
+                    type="button"
+                    (click)="viewInvoice(inv.id)"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors"
+                    [ngClass]="
+                      isLight()
+                        ? 'text-slate-600 hover:text-blue-600 hover:bg-blue-50'
+                        : 'text-slate-300 hover:text-blue-400 hover:bg-slate-800'
+                    "
+                  >
+                    <svg lucideEye class="w-3.5 h-3.5"></svg>
+                    <span>View</span>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Card List (< sm) -->
+      <div class="sm:hidden space-y-3">
+        @for (inv of getTopInvoices(); track inv.id) {
+          <div
+            class="rounded-xl border p-3.5 space-y-2.5"
+            [ngClass]="
+              isLight()
+                ? 'bg-slate-50/70 border-slate-200/80'
+                : 'bg-slate-800/50 border-slate-800'
+            "
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="font-mono font-semibold text-xs px-2 py-0.5 rounded-md"
+                [ngClass]="
+                  isLight()
+                    ? 'bg-blue-50 text-blue-700'
+                    : 'bg-blue-500/15 text-blue-300'
+                "
+              >
+                {{ inv.invoiceNumber }}
+              </span>
+              <span [ngClass]="getStatusClass(inv.status)">
+                <span
+                  class="w-1.5 h-1.5 rounded-full"
+                  [ngClass]="getStatusDotClass(inv.status)"
+                ></span>
+                <span>{{ inv.status.replace("_", " ") }}</span>
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p
+                  class="text-sm font-semibold truncate"
+                  [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+                >
+                  {{ inv.customerName }}
+                </p>
+                <p
+                  class="text-[11px]"
+                  [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+                >
+                  Due {{ inv.dueDate | date: "MMM d, y" }}
+                </p>
+              </div>
+              <p
+                class="text-base font-extrabold tabular-nums shrink-0"
+                [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+              >
+                ${{ inv.grandTotal | number: "1.2-2" }}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              (click)="viewInvoice(inv.id)"
+              class="w-full py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border transition-colors"
+              [ngClass]="
+                isLight()
+                  ? 'bg-white border-slate-200 text-blue-600 hover:bg-blue-50'
+                  : 'bg-slate-900 border-slate-700 text-blue-400 hover:bg-slate-800'
+              "
+            >
+              <svg lucideEye class="w-3.5 h-3.5"></svg>
+              <span>Inspect Invoice</span>
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- SignalR Live Event Stream -->
+    <div
+      class="border rounded-2xl p-5 sm:p-6 shadow-sm transition-colors flex flex-col"
+      [ngClass]="
+        isLight()
+          ? 'bg-white border-slate-200/80 text-slate-800'
+          : 'bg-slate-900 border-slate-800 text-white'
+      "
+    >
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div class="flex items-center space-x-2">
+          <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-500">
+            <svg lucideRadio class="w-4 h-4"></svg>
+          </span>
+          <div>
+            <h3
+              class="text-base font-bold"
+              [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+            >
+              SignalR Stream
+            </h3>
+            <p
+              class="text-[11px]"
+              [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+            >
+              Live billing events
+            </p>
+          </div>
+        </div>
+        <span
+          class="text-[10px] font-mono px-2 py-0.5 rounded-full font-semibold"
+          [ngClass]="
+            isLight()
+              ? 'bg-slate-100 text-slate-600'
+              : 'bg-slate-800 text-slate-300'
+          "
+        >
+          {{ state().signalrEvents.length }} events
+        </span>
+      </div>
+
+      <div class="relative space-y-3 max-h-80 overflow-y-auto pr-1 flex-1">
+        @for (evt of state().signalrEvents; track evt.id) {
+          <div
+            class="p-3.5 rounded-xl border text-xs space-y-1.5 transition-colors"
+            [ngClass]="
+              isLight()
+                ? 'bg-slate-50/80 border-slate-200/80 hover:bg-slate-100/70'
+                : 'bg-slate-800/60 border-slate-700/60 hover:bg-slate-800'
+            "
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="flex items-center gap-2 font-semibold min-w-0">
+                <span
+                  class="w-2 h-2 rounded-full ring-4 shrink-0"
+                  [ngClass]="getEventDotClass(evt.type)"
+                ></span>
+                <span class="truncate" [ngClass]="getEventTitleClass(evt.type)">
+                  {{ evt.title }}
+                </span>
+              </span>
+              <span
+                class="text-[10px] font-mono shrink-0"
+                [ngClass]="isLight() ? 'text-slate-400' : 'text-slate-500'"
+              >
+                {{ evt.timestamp }}
+              </span>
+            </div>
+            <p
+              class="text-[11px] leading-relaxed pl-4"
+              [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-300'"
+            >
+              {{ evt.message }}
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</div>

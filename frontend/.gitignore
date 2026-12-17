@@ -1,0 +1,11 @@
+node_modules/
+dist/
+out-tsc/
+.angular/cache/
+coverage/
+*.log
+.env*
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

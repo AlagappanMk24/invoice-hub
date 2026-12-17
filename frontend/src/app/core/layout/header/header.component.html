@@ -1,0 +1,229 @@
+<header
+  id="app-header"
+  class="theme-header sticky top-0 z-30 border-b transition-colors shadow-sm"
+>
+  <div class="mx-auto sm:px-6"> 
+    <div class="flex items-center justify-between h-16">
+      <!-- Left: Sidebar Toggle & Brand -->
+      <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+        <button
+          id="sidebar-toggle-btn"
+          type="button"
+          (click)="toggleSidebar()"
+          class="inline-flex items-center justify-center p-2 rounded-lg border transition-all duration-200 shrink-0 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+          [ngClass]="
+            isLight()
+              ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700'
+              : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
+          "
+          [title]="getToggleTitle()"
+          [attr.aria-label]="getToggleTitle()"
+          [attr.aria-expanded]="isSidebarExpanded()"
+          aria-controls="app-sidebar"
+        >
+          @if (isMobileView()) {
+            @if (state().mobileSidebarOpen) {
+              <svg lucideX class="w-5 h-5"></svg>
+            } @else {
+              <svg lucideMenu class="w-5 h-5"></svg>
+            }
+          } @else {
+            @if (state().sidebarCollapsed) {
+              <svg lucidePanelLeftOpen class="w-5 h-5"></svg>
+            } @else {
+              <svg lucidePanelLeftClose class="w-5 h-5"></svg>
+            }
+          }
+        </button>
+
+        <!-- Brand Logo & System Title -->
+        <div class="flex items-center space-x-2.5">
+          <div
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0 font-bold text-white text-lg"
+          >
+            <svg lucideFileText class="w-5 h-5 sm:w-6 sm:h-6 text-white"></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center">
+              <span
+                class="font-bold text-base sm:text-lg tracking-tight truncate"
+                [ngClass]="
+                  isLight()
+                    ? 'text-slate-900'
+                    : 'bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent'
+                "
+              >
+                Invoice Hub
+              </span>
+            </div>
+            <p
+              class="text-[11px] truncate hidden sm:block"
+              [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+            >
+              Enterprise Billing Suite
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Info Badges
+          <div class="hidden lg:flex items-center space-x-3">
+            <div
+              id="signalr-status-badge"
+              class="flex items-center space-x-2 border rounded-full px-3 py-1 text-xs"
+              [ngClass]="isLight() ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-slate-800/80 border-slate-700/60 text-slate-300'"
+              title="SignalR Hub Connected: /hubs/invoice"
+            >
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span class="font-mono text-[11px]">SignalR (/hubs/invoice)</span>
+            </div>
+
+            <button
+              (click)="navigateToAngularCode()"
+              class="flex items-center space-x-1.5 border rounded-full px-3 py-1 text-xs font-semibold transition-colors"
+              [ngClass]="state().activeView === 'angular-code' ? 'bg-rose-600 text-white border-rose-500 shadow-sm' : isLight() ? 'bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100' : 'bg-rose-950/60 border-rose-800 text-rose-300 hover:bg-rose-900/80'"
+            >
+              <span>⚡</span>
+              <span>Angular TS Mode</span>
+            </button>
+
+            <div
+              id="2fa-status-badge"
+              class="flex items-center space-x-1.5 border rounded-full px-3 py-1 text-xs"
+              [ngClass]="isLight() ? 'bg-indigo-50 border-indigo-200 text-indigo-700' : 'bg-indigo-950/60 border-indigo-700/50 text-indigo-300'"
+            >
+              <span>🛡️</span>
+              <span>2FA OTP Verified</span>
+            </div>
+          </div> -->
+
+      <!-- Right Controls -->
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <button
+          id="theme-toggle-btn"
+          (click)="toggleTheme()"
+          class="p-2 rounded-lg border transition-all"
+          [ngClass]="
+            isLight()
+              ? 'bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-700'
+              : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-amber-400'
+          "
+          [title]="isLight() ? 'Switch to Dark Theme' : 'Switch to Light Theme'"
+          [attr.aria-label]="isLight() ? 'Switch to dark theme' : 'Switch to light theme'"
+        >
+          @if (isLight()) {
+            <svg lucideMoon class="w-4 h-4 text-slate-700"></svg>
+          } @else {
+            <svg lucideSun class="w-4 h-4 text-amber-400"></svg>
+          }
+        </button>
+
+        @if (auth.authenticated()) {
+          <button type="button" (click)="signOut()" class="px-3 py-2 rounded-lg border text-xs font-semibold transition-colors"
+            [ngClass]="isLight() ? 'border-slate-300 text-slate-700 hover:bg-slate-100' : 'border-slate-700 text-slate-200 hover:bg-slate-800'"
+            aria-label="Sign out of InvoiceHub">Sign out</button>
+        }
+
+        <!-- Notifications Bell -->
+        <div class="relative">
+          <button
+            id="notifications-btn"
+            (click)="showNotifMenu = !showNotifMenu"
+            class="relative p-2 border rounded-lg transition-colors"
+            [ngClass]="
+              isLight()
+                ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700'
+                : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-300'
+            "
+          >
+            <svg lucideBell class="w-4 h-4"></svg>
+            <span
+              *ngIf="state().signalrEvents.length > 0"
+              class="absolute -top-1 -right-1 bg-blue-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center"
+            >
+              {{ state().signalrEvents.length }}
+            </span>
+          </button>
+
+          <div
+            *ngIf="showNotifMenu"
+            class="absolute right-0 mt-2 w-[calc(100vw-1.5rem)] max-w-sm sm:w-96 border rounded-xl shadow-2xl p-3 z-50"
+            [ngClass]="
+              isLight()
+                ? 'bg-white border-slate-200 text-slate-800'
+                : 'bg-slate-900 border-slate-700 text-white'
+            "
+          >
+            <div
+              class="flex items-center justify-between pb-2 border-b mb-2"
+              [ngClass]="isLight() ? 'border-slate-100' : 'border-slate-800'"
+            >
+              <span class="text-xs font-semibold">Notifications</span>
+              <button
+                (click)="showNotifMenu = false"
+                class="text-slate-400 font-bold"
+              >
+                ✕
+              </button>
+            </div>
+            <div class="max-h-72 overflow-y-auto space-y-2 pr-1">
+              <div
+                *ngFor="let evt of state().signalrEvents"
+                class="p-2.5 rounded-lg border text-xs"
+                [ngClass]="
+                  isLight()
+                    ? 'bg-slate-50 border-slate-200'
+                    : 'bg-slate-800/80 border-slate-700/60'
+                "
+              >
+                <div
+                  class="flex items-center justify-between font-semibold text-blue-600"
+                >
+                  <span>{{ evt.title }}</span>
+                  <span class="text-[10px] font-mono text-slate-400">{{
+                    evt.timestamp
+                  }}</span>
+                </div>
+                <p
+                  class="mt-1 text-[11px]"
+                  [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-300'"
+                >
+                  {{ evt.message }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile User Avatar -->
+        <div
+          class="flex items-center space-x-2 pl-1.5 sm:pl-2 border-l"
+          [ngClass]="isLight() ? 'border-slate-200' : 'border-slate-800'"
+        >
+          <div
+            class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white shadow-sm shrink-0"
+          >
+            {{ authUser()?.fullName?.charAt(0) || "U" }}
+          </div>
+          <div class="hidden lg:block text-left">
+            <p
+              class="text-xs font-semibold leading-tight"
+              [ngClass]="isLight() ? 'text-slate-800' : 'text-slate-200'"
+            >
+              {{ authUser()?.fullName }}
+            </p>
+            <p
+              class="text-[10px]"
+              [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+            >
+              {{ authUser()?.email }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

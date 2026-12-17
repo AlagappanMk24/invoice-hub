@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+coverage/
+*.nupkg
+appsettings.*.local.json
+secrets*.json
+.env
+.env.*
+Thumbs.db
+.DS_Store

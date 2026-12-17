@@ -1,0 +1,30 @@
+# .NET / Visual Studio
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+**/TestResults/
+**/coverage/
+*.nupkg
+**/appsettings.*.local.json
+**/secrets*.json
+**/.env
+**/.env.*
+
+# Angular / Node
+**/node_modules/
+**/dist/
+**/out-tsc/
+**/.angular/cache/
+**/coverage/
+**/*.log
+
+# IDE and operating system files
+.idea/
+**/.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,765 @@
+
+    <div
+      id="tax-discount-settings-view"
+      class="space-y-6 max-w-5xl mx-auto pb-12"
+    >
+      <!-- Top Header -->
+      <div
+        class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border rounded-2xl p-4 sm:p-5 shadow-sm transition-colors"
+        [ngClass]="
+          isLight()
+            ? 'bg-white border-slate-200 text-slate-800'
+            : 'bg-slate-900 border-slate-800 text-white'
+        "
+      >
+        <div>
+          <h2
+            class="text-xl font-bold flex items-center space-x-2"
+            [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+          >
+            <svg
+              lucideTag
+              class="w-5 h-5 text-blue-600 dark:text-blue-400"
+            ></svg>
+            <span>Tax &amp; Discount Configuration</span>
+          </h2>
+          <p
+            class="text-xs mt-0.5"
+            [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+          >
+            Control line-item &amp; invoice-level tax/discount capabilities, tax
+            rates, and discount rules
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            (click)="goToCreateInvoice()"
+            class="px-3.5 py-2 border font-semibold text-xs rounded-xl transition-colors"
+            [ngClass]="
+              isLight()
+                ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700'
+                : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'
+            "
+          >
+            Open Invoice Builder
+          </button>
+
+          <button
+            type="button"
+            (click)="openAddDiscountModal()"
+            class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-emerald-600/20 transition-colors"
+          >
+            <svg lucidePlus class="w-3.5 h-3.5"></svg>
+            <span>Add Discount Rule</span>
+          </button>
+
+          <button
+            type="button"
+            (click)="openAddTaxModal()"
+            class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-blue-600/30 transition-colors"
+          >
+            <svg lucidePlus class="w-3.5 h-3.5"></svg>
+            <span>Add Tax Rate</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Invoice Feature Toggles (Line Item vs Overall Tax & Discount) -->
+      <div
+        class="border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4 transition-colors"
+        [ngClass]="
+          isLight()
+            ? 'bg-white border-slate-200 text-slate-800'
+            : 'bg-slate-900 border-slate-800 text-white'
+        "
+      >
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-3"
+          [ngClass]="isLight() ? 'border-slate-200' : 'border-slate-800'"
+        >
+          <div>
+            <h3
+              class="text-sm font-bold"
+              [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+            >
+              Invoice Tax &amp; Discount Mode Controls
+            </h3>
+            <p
+              class="text-[11px] mt-0.5"
+              [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+            >
+              Enable or disable individual line-item and overall invoice-level
+              tax &amp; discount functionalities. Changes apply immediately to
+              Create &amp; Edit Invoice.
+            </p>
+          </div>
+          <span
+            class="text-[11px] font-semibold px-2.5 py-1 rounded-full self-start sm:self-auto"
+            [ngClass]="
+              isLight()
+                ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                : 'bg-blue-500/15 text-blue-300 border border-blue-500/30'
+            "
+          >
+            {{ activeModeCount() }} of 4 Enabled
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <!-- Individual Line Item Tax -->
+          <div
+            class="border rounded-xl p-4 flex items-start justify-between gap-4 transition-colors"
+            [ngClass]="
+              state().taxDiscountSettings.enableLineItemTax
+                ? isLight()
+                  ? 'bg-blue-50/40 border-blue-200'
+                  : 'bg-blue-950/20 border-blue-800/60'
+                : isLight()
+                  ? 'bg-slate-50 border-slate-200 opacity-80'
+                  : 'bg-slate-800/50 border-slate-800 opacity-80'
+            "
+          >
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span
+                  class="font-bold text-sm"
+                  [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+                >
+                  Individual Line Item Tax
+                </span>
+                <span
+                  class="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                  [ngClass]="
+                    state().taxDiscountSettings.enableLineItemTax
+                      ? 'bg-emerald-500/15 text-emerald-600'
+                      : 'bg-slate-500/15 text-slate-500'
+                  "
+                >
+                  {{
+                    state().taxDiscountSettings.enableLineItemTax
+                      ? 'Enabled'
+                      : 'Disabled'
+                  }}
+                </span>
+              </div>
+              <p
+                class="text-[11px]"
+                [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-400'"
+              >
+                Allow selecting and calculating tax percentages independently on
+                each line item row.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              [attr.aria-checked]="
+                state().taxDiscountSettings.enableLineItemTax
+              "
+              (click)="toggleSetting('enableLineItemTax')"
+              class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none"
+              [ngClass]="
+                state().taxDiscountSettings.enableLineItemTax
+                  ? 'bg-blue-600'
+                  : 'bg-slate-400/60'
+              "
+            >
+              <span
+                class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200"
+                [class.translate-x-5]="
+                  state().taxDiscountSettings.enableLineItemTax
+                "
+                [class.translate-x-0]="
+                  !state().taxDiscountSettings.enableLineItemTax
+                "
+              ></span>
+            </button>
+          </div>
+
+          <!-- Individual Line Item Discount -->
+          <div
+            class="border rounded-xl p-4 flex items-start justify-between gap-4 transition-colors"
+            [ngClass]="
+              state().taxDiscountSettings.enableLineItemDiscount
+                ? isLight()
+                  ? 'bg-emerald-50/40 border-emerald-200'
+                  : 'bg-emerald-950/20 border-emerald-800/60'
+                : isLight()
+                  ? 'bg-slate-50 border-slate-200 opacity-80'
+                  : 'bg-slate-800/50 border-slate-800 opacity-80'
+            "
+          >
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span
+                  class="font-bold text-sm"
+                  [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+                >
+                  Individual Line Item Discount
+                </span>
+                <span
+                  class="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                  [ngClass]="
+                    state().taxDiscountSettings.enableLineItemDiscount
+                      ? 'bg-emerald-500/15 text-emerald-600'
+                      : 'bg-slate-500/15 text-slate-500'
+                  "
+                >
+                  {{
+                    state().taxDiscountSettings.enableLineItemDiscount
+                      ? 'Enabled'
+                      : 'Disabled'
+                  }}
+                </span>
+              </div>
+              <p
+                class="text-[11px]"
+                [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-400'"
+              >
+                Allow entering discount percentages on individual products or
+                services in the line items table.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              [attr.aria-checked]="
+                state().taxDiscountSettings.enableLineItemDiscount
+              "
+              (click)="toggleSetting('enableLineItemDiscount')"
+              class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none"
+              [ngClass]="
+                state().taxDiscountSettings.enableLineItemDiscount
+                  ? 'bg-emerald-600'
+                  : 'bg-slate-400/60'
+              "
+            >
+              <span
+                class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200"
+                [class.translate-x-5]="
+                  state().taxDiscountSettings.enableLineItemDiscount
+                "
+                [class.translate-x-0]="
+                  !state().taxDiscountSettings.enableLineItemDiscount
+                "
+              ></span>
+            </button>
+          </div>
+
+          <!-- Overall Invoice Tax -->
+          <div
+            class="border rounded-xl p-4 flex items-start justify-between gap-4 transition-colors"
+            [ngClass]="
+              state().taxDiscountSettings.enableOverallTax
+                ? isLight()
+                  ? 'bg-indigo-50/40 border-indigo-200'
+                  : 'bg-indigo-950/20 border-indigo-800/60'
+                : isLight()
+                  ? 'bg-slate-50 border-slate-200 opacity-80'
+                  : 'bg-slate-800/50 border-slate-800 opacity-80'
+            "
+          >
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span
+                  class="font-bold text-sm"
+                  [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+                >
+                  Overall Invoice Tax
+                </span>
+                <span
+                  class="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                  [ngClass]="
+                    state().taxDiscountSettings.enableOverallTax
+                      ? 'bg-emerald-500/15 text-emerald-600'
+                      : 'bg-slate-500/15 text-slate-500'
+                  "
+                >
+                  {{
+                    state().taxDiscountSettings.enableOverallTax
+                      ? 'Enabled'
+                      : 'Disabled'
+                  }}
+                </span>
+              </div>
+              <p
+                class="text-[11px]"
+                [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-400'"
+              >
+                Allow applying an overall tax rate to the invoice summary after
+                discounts.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              [attr.aria-checked]="state().taxDiscountSettings.enableOverallTax"
+              (click)="toggleSetting('enableOverallTax')"
+              class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none"
+              [ngClass]="
+                state().taxDiscountSettings.enableOverallTax
+                  ? 'bg-indigo-600'
+                  : 'bg-slate-400/60'
+              "
+            >
+              <span
+                class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200"
+                [class.translate-x-5]="
+                  state().taxDiscountSettings.enableOverallTax
+                "
+                [class.translate-x-0]="
+                  !state().taxDiscountSettings.enableOverallTax
+                "
+              ></span>
+            </button>
+          </div>
+
+          <!-- Overall Invoice Discount -->
+          <div
+            class="border rounded-xl p-4 flex items-start justify-between gap-4 transition-colors"
+            [ngClass]="
+              state().taxDiscountSettings.enableOverallDiscount
+                ? isLight()
+                  ? 'bg-amber-50/40 border-amber-200'
+                  : 'bg-amber-950/20 border-amber-800/60'
+                : isLight()
+                  ? 'bg-slate-50 border-slate-200 opacity-80'
+                  : 'bg-slate-800/50 border-slate-800 opacity-80'
+            "
+          >
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span
+                  class="font-bold text-sm"
+                  [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+                >
+                  Overall Invoice Discount
+                </span>
+                <span
+                  class="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                  [ngClass]="
+                    state().taxDiscountSettings.enableOverallDiscount
+                      ? 'bg-emerald-500/15 text-emerald-600'
+                      : 'bg-slate-500/15 text-slate-500'
+                  "
+                >
+                  {{
+                    state().taxDiscountSettings.enableOverallDiscount
+                      ? 'Enabled'
+                      : 'Disabled'
+                  }}
+                </span>
+              </div>
+              <p
+                class="text-[11px]"
+                [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-400'"
+              >
+                Allow applying an overall percentage or fixed dollar discount to
+                the entire invoice.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              [attr.aria-checked]="
+                state().taxDiscountSettings.enableOverallDiscount
+              "
+              (click)="toggleSetting('enableOverallDiscount')"
+              class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none"
+              [ngClass]="
+                state().taxDiscountSettings.enableOverallDiscount
+                  ? 'bg-amber-600'
+                  : 'bg-slate-400/60'
+              "
+            >
+              <span
+                class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200"
+                [class.translate-x-5]="
+                  state().taxDiscountSettings.enableOverallDiscount
+                "
+                [class.translate-x-0]="
+                  !state().taxDiscountSettings.enableOverallDiscount
+                "
+              ></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tax Rates Grid -->
+      <div
+        class="border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4 transition-colors"
+        [ngClass]="
+          isLight()
+            ? 'bg-white border-slate-200 text-slate-800'
+            : 'bg-slate-900 border-slate-800 text-white'
+        "
+      >
+        <h3
+          class="text-sm font-bold flex items-center space-x-2 border-b pb-2"
+          [ngClass]="
+            isLight()
+              ? 'text-slate-900 border-slate-200'
+              : 'text-white border-slate-800'
+          "
+        >
+          <svg lucideTag class="w-4 h-4 text-blue-600 dark:text-blue-400"></svg>
+          <span>System Tax Rates</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div
+            *ngFor="let t of state().taxRates"
+            class="border p-3.5 rounded-xl flex items-center justify-between gap-3 transition-opacity"
+            [class.opacity-50]="!t.isActive"
+            [ngClass]="
+              isLight()
+                ? 'bg-slate-50 border-slate-200'
+                : 'bg-slate-800/80 border-slate-700/60'
+            "
+          >
+            <div class="min-w-0">
+              <h4
+                class="font-bold truncate"
+                [ngClass]="isLight() ? 'text-slate-900' : 'text-slate-100'"
+              >
+                {{ t.name }}
+              </h4>
+              <p
+                class="text-[11px] mt-0.5 font-mono truncate"
+                [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+              >
+                Code: {{ t.code }} {{ t.isDefault ? ' (Default)' : '' }}
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-lg font-bold font-mono text-emerald-600"
+                >{{ t.rate }}%</span
+              >
+              <button
+                type="button"
+                (click)="toggleTaxRateActive(t.id)"
+                class="px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors"
+                [ngClass]="
+                  t.isActive
+                    ? 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30 hover:bg-emerald-500/25'
+                    : 'bg-slate-500/15 text-slate-500 border-slate-500/30 hover:bg-slate-500/25'
+                "
+              >
+                {{ t.isActive ? 'Active' : 'Inactive' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Discount Rules Grid -->
+      <div
+        class="border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4 transition-colors"
+        [ngClass]="
+          isLight()
+            ? 'bg-white border-slate-200 text-slate-800'
+            : 'bg-slate-900 border-slate-800 text-white'
+        "
+      >
+        <h3
+          class="text-sm font-bold flex items-center space-x-2 border-b pb-2"
+          [ngClass]="
+            isLight()
+              ? 'text-slate-900 border-slate-200'
+              : 'text-white border-slate-800'
+          "
+        >
+          <svg
+            lucidePercent
+            class="w-4 h-4 text-emerald-600 dark:text-emerald-400"
+          ></svg>
+          <span>Early Payment &amp; Promotional Discount Rules</span>
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div
+            *ngFor="let d of state().discountRules"
+            class="border p-3.5 rounded-xl flex items-center justify-between gap-3 transition-opacity"
+            [class.opacity-50]="!d.isActive"
+            [ngClass]="
+              isLight()
+                ? 'bg-slate-50 border-slate-200'
+                : 'bg-slate-800/80 border-slate-700/60'
+            "
+          >
+            <div class="min-w-0">
+              <h4
+                class="font-bold truncate"
+                [ngClass]="isLight() ? 'text-slate-900' : 'text-slate-100'"
+              >
+                {{ d.name }}
+              </h4>
+              <p
+                class="text-[11px] mt-0.5 truncate"
+                [ngClass]="isLight() ? 'text-slate-500' : 'text-slate-400'"
+              >
+                {{ d.description }}
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-base font-bold font-mono text-amber-600">
+                {{ d.type === 'percentage' ? d.value + '%' : '$' + d.value }}
+              </span>
+              <button
+                type="button"
+                (click)="toggleDiscountRuleActive(d.id)"
+                class="px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors"
+                [ngClass]="
+                  d.isActive
+                    ? 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30 hover:bg-emerald-500/25'
+                    : 'bg-slate-500/15 text-slate-500 border-slate-500/30 hover:bg-slate-500/25'
+                "
+              >
+                {{ d.isActive ? 'Active' : 'Inactive' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Tax Modal -->
+      <div
+        *ngIf="showTaxModal"
+        class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+      >
+        <div
+          class="border rounded-2xl max-w-md w-full shadow-2xl p-6 space-y-4 text-xs"
+          [ngClass]="
+            isLight()
+              ? 'bg-white border-slate-200 text-slate-800'
+              : 'bg-slate-900 border-slate-700 text-white'
+          "
+        >
+          <h3
+            class="text-base font-bold flex items-center space-x-2"
+            [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+          >
+            <svg lucideTag class="w-4 h-4 text-blue-600 dark:text-blue-400"></svg>
+            <span>Add Tax Rate Rule</span>
+          </h3>
+
+          <div class="space-y-3">
+            <div>
+              <label
+                class="block mb-1 font-semibold"
+                [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-400'"
+                >Tax Name / Label:</label
+              >
+              <input
+                type="text"
+                placeholder="e.g. GST Australia"
+                [(ngModel)]="taxName"
+                class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+                [ngClass]="
+                  isLight()
+                    ? 'bg-slate-50 border-slate-300 text-slate-800 placeholder-slate-400'
+                    : 'bg-slate-800 border-slate-700 text-white placeholder-slate-400'
+                "
+              />
+            </div>
+
+            <div>
+              <label
+                class="block mb-1 font-semibold"
+                [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-400'"
+                >Tax Rate Percentage (%):</label
+              >
+              <input
+                type="number"
+                min="0"
+                step="0.1"
+                [(ngModel)]="taxRate"
+                class="w-full border rounded-lg px-3 py-2 font-mono font-bold focus:outline-none focus:border-blue-500"
+                [ngClass]="
+                  isLight()
+                    ? 'bg-slate-50 border-slate-300 text-slate-800'
+                    : 'bg-slate-800 border-slate-700 text-white'
+                "
+              />
+            </div>
+
+            <div>
+              <label
+                class="block mb-1 font-semibold"
+                [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-400'"
+                >Tax Code:</label
+              >
+              <input
+                type="text"
+                placeholder="e.g. AU_GST"
+                [(ngModel)]="taxCode"
+                class="w-full border rounded-lg px-3 py-2 font-mono uppercase focus:outline-none focus:border-blue-500"
+                [ngClass]="
+                  isLight()
+                    ? 'bg-slate-50 border-slate-300 text-slate-800 placeholder-slate-400'
+                    : 'bg-slate-800 border-slate-700 text-white placeholder-slate-400'
+                "
+              />
+            </div>
+          </div>
+
+          <div
+            class="flex items-center justify-end space-x-3 pt-3 border-t"
+            [ngClass]="isLight() ? 'border-slate-200' : 'border-slate-800'"
+          >
+            <button
+              type="button"
+              (click)="showTaxModal = false"
+              class="px-4 py-2 font-semibold rounded-xl"
+              [ngClass]="
+                isLight()
+                  ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                  : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+              "
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              (click)="handleAddTax()"
+              class="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/30"
+            >
+              Save Tax Rate
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Discount Rule Modal -->
+      <div
+        *ngIf="showDiscountModal"
+        class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+      >
+        <div
+          class="border rounded-2xl max-w-md w-full shadow-2xl p-6 space-y-4 text-xs"
+          [ngClass]="
+            isLight()
+              ? 'bg-white border-slate-200 text-slate-800'
+              : 'bg-slate-900 border-slate-700 text-white'
+          "
+        >
+          <h3
+            class="text-base font-bold flex items-center space-x-2"
+            [ngClass]="isLight() ? 'text-slate-900' : 'text-white'"
+          >
+            <svg lucidePlus class="w-4 h-4"></svg>
+            <span>Add Discount Rule</span>
+          </h3>
+
+          <div class="space-y-3">
+            <div>
+              <label
+                class="block mb-1 font-semibold"
+                [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-400'"
+                >Rule Name:</label
+              >
+              <input
+                type="text"
+                placeholder="e.g. Annual Partner Discount (15%)"
+                [(ngModel)]="discountName"
+                class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+                [ngClass]="
+                  isLight()
+                    ? 'bg-slate-50 border-slate-300 text-slate-800 placeholder-slate-400'
+                    : 'bg-slate-800 border-slate-700 text-white placeholder-slate-400'
+                "
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  class="block mb-1 font-semibold"
+                  [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-400'"
+                  >Discount Type:</label
+                >
+                <select
+                  [(ngModel)]="discountType"
+                  class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+                  [ngClass]="
+                    isLight()
+                      ? 'bg-slate-50 border-slate-300 text-slate-800'
+                      : 'bg-slate-800 border-slate-700 text-white'
+                  "
+                >
+                  <option value="percentage">Percentage (%)</option>
+                  <option value="fixed">Fixed Amount ($)</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  class="block mb-1 font-semibold"
+                  [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-400'"
+                  >Value:</label
+                >
+                <input
+                  type="number"
+                  min="0"
+                  step="0.5"
+                  [(ngModel)]="discountValue"
+                  class="w-full border rounded-lg px-3 py-2 font-mono font-bold focus:outline-none focus:border-blue-500"
+                  [ngClass]="
+                    isLight()
+                      ? 'bg-slate-50 border-slate-300 text-slate-800'
+                      : 'bg-slate-800 border-slate-700 text-white'
+                  "
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                class="block mb-1 font-semibold"
+                [ngClass]="isLight() ? 'text-slate-600' : 'text-slate-400'"
+                >Description:</label
+              >
+              <input
+                type="text"
+                placeholder="e.g. 15% discount for enterprise contracts"
+                [(ngModel)]="discountDescription"
+                class="w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+                [ngClass]="
+                  isLight()
+                    ? 'bg-slate-50 border-slate-300 text-slate-800 placeholder-slate-400'
+                    : 'bg-slate-800 border-slate-700 text-white placeholder-slate-400'
+                "
+              />
+            </div>
+          </div>
+
+          <div
+            class="flex items-center justify-end space-x-3 pt-3 border-t"
+            [ngClass]="isLight() ? 'border-slate-200' : 'border-slate-800'"
+          >
+            <button
+              type="button"
+              (click)="showDiscountModal = false"
+              class="px-4 py-2 font-semibold rounded-xl"
+              [ngClass]="
+                isLight()
+                  ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                  : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+              "
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              (click)="handleAddDiscount()"
+              class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl shadow-lg shadow-emerald-600/30"
+            >
+              Save Discount Rule
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  
