@@ -25,9 +25,6 @@ public class ApplicationUser : AppIdentityUser
 
     #region Application State & UI
 
-    [NotMapped]
-    public string Role { get; set; } = string.Empty;
-
     public bool IsFirstLogin { get; set; } = true;
     public DateTime? LastLogin { get; set; }
     public bool IsDisabled { get; set; }

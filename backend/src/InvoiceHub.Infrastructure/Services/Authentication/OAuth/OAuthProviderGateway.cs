@@ -39,23 +39,38 @@ public sealed partial class OAuthProviderGateway(
         CancellationToken ct)
     {
         var client = httpClientFactory.CreateClient("oauth");
+        var tokenParams = new Dictionary<string, string>
+        {
+            ["client_id"] = settings.ClientId,
+            ["client_secret"] = settings.ClientSecret,
+            ["code"] = code,
+            ["redirect_uri"] = GetRedirectUri(),
+            ["grant_type"] = "authorization_code",
+            ["code_verifier"] = verifier
+        };
+
+        if (provider == "microsoft")
+        {
+            tokenParams["scope"] = GetScopes("microsoft"); // "openid email profile User.Read"
+        }
+
         using var tokenReq = new HttpRequestMessage(HttpMethod.Post, GetTokenEndpoint(provider, settings))
         {
-            Content = new FormUrlEncodedContent(new Dictionary<string, string>
-            {
-                ["client_id"] = settings.ClientId,
-                ["client_secret"] = settings.ClientSecret,
-                ["code"] = code,
-                ["redirect_uri"] = GetRedirectUri(),
-                ["grant_type"] = "authorization_code",
-                ["code_verifier"] = verifier
-            })
+            Content = new FormUrlEncodedContent(tokenParams)
         };
+
         if (provider == "github")
+        {
             tokenReq.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        }
 
         using var tokenRes = await client.SendAsync(tokenReq, ct);
-        if (!tokenRes.IsSuccessStatusCode) return null;
+        if (!tokenRes.IsSuccessStatusCode)
+        {
+            var errorBody = await tokenRes.Content.ReadAsStringAsync(ct);
+            // Log errorBody (e.g., invalid_client, invalid_grant, AADSTS...)
+            return null;
+        }
 
         await using var tokenStream = await tokenRes.Content.ReadAsStreamAsync(ct);
         using var tokenDoc = await JsonDocument.ParseAsync(tokenStream, cancellationToken: ct);
@@ -109,12 +124,26 @@ public sealed partial class OAuthProviderGateway(
 
     private static async Task<OAuthProviderIdentity?> GetMicrosoftIdentityAsync(HttpClient client, string token, CancellationToken ct)
     {
-        using var doc = await GetJsonAsync(client, "https://graph.microsoft.com/v1.0/me?$select=id,displayName,mail,userPrincipalName", token, ct);
+        using var doc = await GetJsonAsync(client,
+         "https://graph.microsoft.com/v1.0/me?$select=id,displayName,mail,userPrincipalName",
+         token, ct);
         if (doc is null) return null;
+
         var root = doc.RootElement;
-        var email = ReadStr(root, "mail");
-        if (string.IsNullOrWhiteSpace(email)) email = ReadStr(root, "userPrincipalName");
-        return new(ReadStr(root, "id"), email, ReadStr(root, "displayName"), !string.IsNullOrWhiteSpace(email));
+        var subject = ReadStr(root, "id");
+        var displayName = ReadStr(root, "displayName");
+        var mail = ReadStr(root, "mail");
+        var upn = ReadStr(root, "userPrincipalName");
+
+        var email = !string.IsNullOrWhiteSpace(mail)
+        ? mail
+        : IsRealEmail(upn)
+            ? upn
+            : string.Empty;
+
+        if (string.IsNullOrWhiteSpace(email))
+            return null;
+        return new(subject, email, displayName, EmailVerified: true);
     }
 
     private static async Task<OAuthProviderIdentity?> GetGitHubIdentityAsync(HttpClient client, string token, CancellationToken ct)
@@ -149,4 +178,24 @@ public sealed partial class OAuthProviderGateway(
 
     [GeneratedRegex("^[A-Za-z0-9.-]{1,128}$", RegexOptions.CultureInvariant)]
     private static partial Regex TenantPattern();
+
+    private static bool IsRealEmail(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return false;
+        if (!value.Contains('@')) return false;
+
+        // B2B guests: `alice_contoso.com#EXT#@tenant.onmicrosoft.com`
+        if (value.Contains("#EXT#", StringComparison.OrdinalIgnoreCase)) return false;
+
+        // Default tenant UPNs: `alice@contoso.onmicrosoft.com` — not a real deliverable
+        // email unless the tenant explicitly uses it that way.
+        if (value.EndsWith(".onmicrosoft.com", StringComparison.OrdinalIgnoreCase)) return false;
+
+        // Basic structural check
+        var parts = value.Split('@');
+        if (parts.Length != 2) return false;
+        if (parts[0].Length == 0 || parts[1].Length == 0) return false;
+
+        return true;
+    }
 }

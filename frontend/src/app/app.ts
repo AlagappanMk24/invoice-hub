@@ -1,13 +1,21 @@
 // app/app.ts
-import { Component, OnInit, OnDestroy, DestroyRef, inject, signal } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { RouterOutlet, RouterModule } from '@angular/router';
 import { HeaderComponent } from './core/layout/header/header.component';
 import { AppState, ngrxStore } from './state/ngrx-store';
 import { SidebarComponent } from './core/layout/sidebar/sidebar.component';
 import { Router, NavigationEnd } from '@angular/router';
-import { filter } from 'rxjs';
+import { filter, take } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RedirectOverlayService } from './shared/services/redirect-overlay.service';
 
 @Component({
   selector: 'app-root',
@@ -17,7 +25,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
     RouterOutlet,
     RouterModule,
     HeaderComponent,
-    SidebarComponent
+    SidebarComponent,
   ],
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
@@ -30,18 +38,44 @@ export class AppComponent implements OnInit, OnDestroy {
   public state = signal<AppState>(ngrxStore.getState());
   private unsubscribe?: () => void;
 
+  public readonly overlay: RedirectOverlayService = inject(
+    RedirectOverlayService,
+  );
+
   ngOnInit(): void {
     this.updateAuthPage(this.router.url);
-    this.router.events.pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd), takeUntilDestroyed(this.destroyRef)).subscribe((event) => this.updateAuthPage(event.urlAfterRedirects));
+    this.router.events
+      .pipe(
+        filter(
+          (event): event is NavigationEnd => event instanceof NavigationEnd,
+        ),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((event) => this.updateAuthPage(event.urlAfterRedirects));
+
     this.applyTheme(this.state().theme);
     this.unsubscribe = ngrxStore.subscribe((newState) => {
       this.state.set(newState);
       this.applyTheme(newState.theme);
     });
+
+    this.router.events
+      .pipe(
+        filter(
+          (event): event is NavigationEnd => event instanceof NavigationEnd,
+        ),
+        take(1), // only the first navigation
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => this.removeBootLoader());
   }
 
   private updateAuthPage(url: string): void {
-    this.isAuthPage.set(/^\/(landing|login|register|verify-otp|forgot-password|reset-password|auth\/callback)(\/|\?|$)/.test(url));
+    this.isAuthPage.set(
+      /^\/(landing|login|register|verify-otp|forgot-password|reset-password|auth\/callback)(\/|\?|$)/.test(
+        url,
+      ),
+    );
   }
 
   private applyTheme(theme: AppState['theme']): void {
@@ -59,5 +93,13 @@ export class AppComponent implements OnInit, OnDestroy {
 
   public isLight(): boolean {
     return this.state().theme === 'light';
+  }
+
+  private removeBootLoader(): void {
+    const loader = this.document.getElementById('app-boot-loader');
+    if (!loader) return;
+    loader.classList.add('is-hidden');
+    // Remove from DOM after the fade completes so it doesn't block clicks.
+    setTimeout(() => loader.remove(), 350);
   }
 }

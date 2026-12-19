@@ -1,4 +1,5 @@
 using InvoiceHub.Application.DTOs.Authentication.Requests;
+using InvoiceHub.Application.Models.Authentication;
 
 namespace InvoiceHub.Application.Abstractions.Services.Authentication;
 

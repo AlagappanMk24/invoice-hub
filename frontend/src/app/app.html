@@ -1,1 +1,29 @@
 <router-outlet></router-outlet>
+
+@if (overlay.visible()) {
+  <div
+    class="redirect-overlay"
+    [class.is-closing]="overlay.closing()"
+    role="status"
+    aria-live="polite"
+    aria-busy="true"
+  >
+    <div class="redirect-card">
+      <div class="spinner-wrap" aria-hidden="true">
+        <svg class="spinner-ring" viewBox="0 0 50 50">
+          <circle class="spinner-track" cx="25" cy="25" r="20" fill="none" stroke-width="4" />
+          <circle class="spinner-head" cx="25" cy="25" r="20" fill="none" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <svg class="spinner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      </div>
+
+      <p class="redirect-title">Taking you back to sign-in</p>
+      @if (overlay.message()) {
+        <p class="redirect-sub">{{ overlay.message() }}</p>
+      }
+    </div>
+  </div>
+}

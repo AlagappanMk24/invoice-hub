@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {
   BehaviorSubject,
   Observable,
@@ -118,8 +118,10 @@ export class AuthService {
         )
         .pipe(
           tap((response) => this.acceptSession(response)),
-          catchError(() => {
-            this.clearSession();
+          catchError((error: HttpErrorResponse) => {
+            if (error.status === 401) {
+              this.clearSession();
+            }
             return of(null);
           }),
           finalize(() => {

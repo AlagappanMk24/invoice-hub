@@ -4,5 +4,9 @@ namespace InvoiceHub.Infrastructure.Services.Authentication.Sessions;
 
 public interface IAuthenticationSessionFactory
 {
-    AuthSessionGrant Create(ApplicationUser user, string? ipAddress, string? userAgent);
+    Task<AuthSessionGrant> CreateAsync(
+        ApplicationUser user,
+        string? ipAddress,
+        string? userAgent,
+        CancellationToken cancellationToken = default);
 }

@@ -5,7 +5,6 @@ import { InvoiceListComponent } from './features/invoices/components/invoice-lis
 import { InvoiceUpsertComponent } from './features/invoices/components/invoice-upsert/invoice-upsert.component';
 import { CustomerManagerComponent } from './features/customers/components/customer-manager/customer-manager.component';
 import { LoginComponent } from './features/auth/components/sign-in/login.component';
-import { guestGuard } from './core/guards/guest.guard';
 import { RegisterComponent } from './features/auth/components/sign-up/register.component';
 import { InvoiceDisplayComponent } from './features/invoices/components/invoice-display/invoice-display.component';
 import { QuoteListComponent } from './features/quotes-proforma/components/quote-list/quote-list.component';
@@ -17,6 +16,7 @@ import { ResetPasswordComponent } from './features/auth/components/reset-passwor
 import { OAuthCallbackComponent } from './features/auth/components/oauth-callback/oauth-callback.component';
 import { LandingPageComponent } from './features/landing/components/landing-page/landing-page.component';
 import { WorkspaceLayoutComponent } from './core/layout/workspace-layout/workspace-layout.component';
+import { guestGuard } from './core/guards/guest.guard';
 
 export const routes: Routes = [
   // Public Landing Page (no header / no sidebar)

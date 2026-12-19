@@ -5,8 +5,17 @@
   <section class="auth-card" aria-labelledby="otp-title">
     <a class="brand" routerLink="/" aria-label="InvoiceHub landing page">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+          />
           <polyline points="14 2 14 8 20 8" />
           <line x1="8" y1="13" x2="16" y2="13" />
           <line x1="8" y1="17" x2="13" y2="17" />
@@ -19,7 +28,14 @@
     </a>
 
     <div class="card-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
         <path d="m9 12 2 2 4-4" />
       </svg>
@@ -29,7 +45,8 @@
     <h1 id="otp-title">Verify your sign-in</h1>
     <p class="subtitle">
       Enter the 6-digit security code sent to
-      <strong>{{ challenge()?.maskedEmail }}</strong>.
+      <strong>{{ challenge()?.maskedEmail }}</strong
+      >.
     </p>
 
     <form [formGroup]="form" (ngSubmit)="onOtpSubmit()" novalidate>
@@ -41,12 +58,21 @@
             [class.is-expired]="challengeSecondsRemaining() === 0"
             aria-live="polite"
           >
-            {{ challengeSecondsRemaining() === 0 ? 'Code expired' : 'Expires in ' + countdown }}
+            {{
+              challengeSecondsRemaining() === 0
+                ? "Code expired"
+                : "Expires in " + countdown
+            }}
           </span>
         </div>
 
         <!-- Single accessible OTP input backed by 6 segmented digit boxes -->
-        <div class="otp-field-wrap" [class.has-error]="form.controls.otpCode.touched && form.controls.otpCode.invalid">
+        <div
+          class="otp-field-wrap"
+          [class.has-error]="
+            form.controls.otpCode.touched && form.controls.otpCode.invalid
+          "
+        >
           <input
             id="otpCode"
             type="text"
@@ -56,7 +82,9 @@
             formControlName="otpCode"
             (input)="onOtpInput($event)"
             aria-describedby="code-help"
-            [attr.aria-invalid]="form.controls.otpCode.touched && form.controls.otpCode.invalid"
+            [attr.aria-invalid]="
+              form.controls.otpCode.touched && form.controls.otpCode.invalid
+            "
             class="otp-native-input"
           />
           <div class="otp-boxes" aria-hidden="true">
@@ -77,13 +105,23 @@
         </small>
 
         @if (form.controls.otpCode.touched && form.controls.otpCode.invalid) {
-          <small class="field-error" role="alert">Enter all six digits to continue.</small>
+          <small class="field-error" role="alert"
+            >Enter all six digits to continue.</small
+          >
         }
       </div>
 
       @if (errorMessage()) {
         <div class="alert alert-error" role="alert">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
             <circle cx="12" cy="12" r="10" />
             <line x1="12" y1="8" x2="12" y2="12" />
             <line x1="12" y1="16" x2="12.01" y2="16" />
@@ -94,7 +132,15 @@
 
       @if (notice()) {
         <div class="alert alert-success" role="status">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
             <polyline points="20 6 9 17 4 12" />
           </svg>
           <span>{{ notice() }}</span>
@@ -104,7 +150,9 @@
       <button
         class="primary-button"
         type="submit"
-        [disabled]="isSubmitting() || form.invalid || challengeSecondsRemaining() === 0"
+        [disabled]="
+          isSubmitting() || form.invalid || challengeSecondsRemaining() === 0
+        "
       >
         @if (isSubmitting()) {
           <span class="btn-spinner" aria-hidden="true"></span>
@@ -121,13 +169,15 @@
         type="button"
         class="resend-button"
         (click)="resendVerificationCode()"
-        [disabled]="isSubmitting() || resendCooldownSecondsRemaining() > 0"
+        [disabled]="!canResend"
       >
-        {{
-          resendCooldownSecondsRemaining() > 0
-            ? 'Resend in ' + resendCooldownSecondsRemaining() + 's'
-            : 'Resend code'
-        }}
+        @if (challengeSecondsRemaining() === 0) {
+          <span>Code expired</span>
+        } @else if (resendCooldownSecondsRemaining() > 0) {
+          <span>Resend in {{ resendCooldownSecondsRemaining() }}s</span>
+        } @else {
+          <span>Resend code</span>
+        }
       </button>
     </div>
 

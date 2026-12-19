@@ -1,11 +1,14 @@
+using InvoiceHub.Application.Models.Authentication;
 using InvoiceHub.Domain.Entities.Identity;
 using InvoiceHub.Infrastructure.Services.Authentication.Security;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 
 namespace InvoiceHub.Infrastructure.Services.Authentication.Sessions;
 
 public sealed class AuthenticationSessionFactory(
     IAuthenticationSecurity authenticationSecurity,
+    UserManager<ApplicationUser> userManager,
     IConfiguration configuration) : IAuthenticationSessionFactory
 {
     private const int RefreshTokenByteLength = 48;
@@ -20,7 +23,11 @@ public sealed class AuthenticationSessionFactory(
     private const int MinRefreshTokenDays = 1;
     private const int MaxRefreshTokenDays = 60;
 
-    public AuthSessionGrant Create(ApplicationUser user, string? ipAddress, string? userAgent)
+    public async Task<AuthSessionGrant> CreateAsync(
+          ApplicationUser user,
+          string? ipAddress,
+          string? userAgent,
+          CancellationToken cancellationToken = default)
     {
         var currentTimeUtc = DateTime.UtcNow;
 
@@ -59,12 +66,15 @@ public sealed class AuthenticationSessionFactory(
             UserAgent = truncatedUserAgent
         };
 
-        var resolvedRole = string.IsNullOrWhiteSpace(user.Role) ? DefaultRoleName : user.Role;
+        var roles = RoleResolver.NormalizeRoles(await userManager.GetRolesAsync(user), DefaultRoleName);
+        var primaryRole = RoleResolver.GetPrimaryRole(roles, DefaultRoleName);
+
         var userInfo = new AuthUserInfo(
             user.Id,
             user.Email ?? string.Empty,
             user.FullName ?? string.Empty,
-            resolvedRole);
+            primaryRole,
+            roles);
 
         var authSession = new AuthSession(
             rawAccessToken,

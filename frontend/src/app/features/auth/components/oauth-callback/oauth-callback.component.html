@@ -2,11 +2,28 @@
   <div class="auth-glow auth-glow-top" aria-hidden="true"></div>
   <div class="auth-glow auth-glow-bottom" aria-hidden="true"></div>
 
-  <section class="auth-card" aria-live="polite" [attr.aria-busy]="status() === 'loading'">
+  <section
+    class="auth-card"
+    aria-live="polite"
+    [attr.aria-busy]="status() === 'loading'"
+    [attr.data-status]="status()"
+  >
+    <!-- Decorative corner accent -->
+    <div class="card-corner-accent" aria-hidden="true"></div>
+
     <a class="brand" routerLink="/" aria-label="InvoiceHub landing page">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+          />
           <polyline points="14 2 14 8 20 8" />
           <line x1="8" y1="13" x2="16" y2="13" />
           <line x1="8" y1="17" x2="13" y2="17" />
@@ -18,15 +35,110 @@
       </span>
     </a>
 
+    <!-- ============================================================ -->
+    <!-- STATUS VISUAL — animated ring + provider badge               -->
+    <!-- ============================================================ -->
     <div class="status-visual" [attr.data-status]="status()" aria-hidden="true">
-      @if (status() === 'loading') {
-        <span class="status-spinner"></span>
-      } @else if (status() === 'success') {
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Loading: animated ring with provider logo in the center -->
+      @if (status() === "loading") {
+        <svg class="status-ring" viewBox="0 0 80 80">
+          <circle
+            class="status-ring-track"
+            cx="40"
+            cy="40"
+            r="34"
+            fill="none"
+            stroke-width="3"
+          />
+          <circle
+            class="status-ring-head"
+            cx="40"
+            cy="40"
+            r="34"
+            fill="none"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        @if (provider()) {
+          <span class="status-provider-badge">
+            @switch (provider()) {
+              @case ("google") {
+                <svg viewBox="0 0 48 48">
+                  <path
+                    fill="#4285f4"
+                    d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15Z"
+                  />
+                  <path
+                    fill="#34a853"
+                    d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"
+                  />
+                  <path
+                    fill="#fbbc05"
+                    d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8l6.8-5.3Z"
+                  />
+                  <path
+                    fill="#ea4335"
+                    d="M24 12c3 0 5.7 1 7.8 3l5.8-5.8C34.1 5.8 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12Z"
+                  />
+                </svg>
+              }
+              @case ("microsoft") {
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="2" width="9" height="9" fill="#f25022" />
+                  <rect x="13" y="2" width="9" height="9" fill="#7fba00" />
+                  <rect x="2" y="13" width="9" height="9" fill="#00a4ef" />
+                  <rect x="13" y="13" width="9" height="9" fill="#ffb900" />
+                </svg>
+              }
+              @case ("github") {
+                <svg viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.8 2.6 3.7 1.8.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.2-5.2-5.5 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.3-2.7 5.2-5.2 5.5.4.3.8 1 .8 2v3c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"
+                  />
+                </svg>
+              }
+            }
+          </span>
+        } @else {
+          <span class="status-spinner"></span>
+        }
+      }
+
+      <!-- Success: check icon + confetti dots -->
+      @if (status() === "success") {
+        <svg
+          class="status-success-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <polyline points="20 6 9 17 4 12" />
         </svg>
-      } @else {
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <span class="confetti confetti-1"></span>
+        <span class="confetti confetti-2"></span>
+        <span class="confetti confetti-3"></span>
+        <span class="confetti confetti-4"></span>
+        <span class="confetti confetti-5"></span>
+        <span class="confetti confetti-6"></span>
+      }
+
+      <!-- Error: warning icon -->
+      @if (status() === "error") {
+        <svg
+          class="status-error-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <circle cx="12" cy="12" r="10" />
           <line x1="12" y1="8" x2="12" y2="12" />
           <line x1="12" y1="16" x2="12.01" y2="16" />
@@ -34,23 +146,87 @@
       }
     </div>
 
+    <!-- ============================================================ -->
+    <!-- HEADLINE + MESSAGE                                           -->
+    <!-- ============================================================ -->
     <p class="eyebrow">Secure Sign-In</p>
     <h1>
-      @if (status() === 'error') {
-        Sign-in could not be completed
-      } @else if (status() === 'success') {
-        You’re signed in
+      @if (status() === "error") {
+        Sign-in couldn't be completed
+      } @else if (status() === "success") {
+        Welcome aboard
       } @else {
         Completing your sign-in
       }
     </h1>
 
-    <p class="subtitle" [class.is-error]="status() === 'error'">{{ message() }}</p>
+    <p class="subtitle" [class.is-error]="status() === 'error'">
+      {{ message() }}
+    </p>
 
-    @if (status() === 'error') {
-      <a class="primary-button" routerLink="/login">Back to Sign In</a>
+    <!-- ============================================================ -->
+    <!-- ACTION AREA — varies by status                               -->
+    <!-- ============================================================ -->
+
+    <!-- SUCCESS: countdown + skip -->
+    @if (status() === "success" && !hasNavigated()) {
+      <div class="success-redirect">
+        <div class="redirect-progress" aria-hidden="true">
+          <span class="redirect-progress-bar"></span>
+        </div>
+        <p class="redirect-countdown">
+          Taking you to your dashboard in
+          <strong>{{ redirectSecondsRemaining() }}</strong>
+          {{ redirectSecondsRemaining() === 1 ? "second" : "seconds" }}…
+        </p>
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="skipCountdown()"
+        >
+          Continue now
+        </button>
+      </div>
+    }
+
+    <!-- LOADING: subtle hint -->
+    @if (status() === "loading") {
+      <p class="loading-hint">
+        Please don't close this window. This usually takes a moment.
+      </p>
+    }
+
+    <!-- ERROR: recovery options -->
+    @if (status() === "error") {
+      <div class="error-actions">
+        <button type="button" class="primary-button" (click)="returnToSignIn()">
+          Try signing in again
+        </button>
+        <div class="error-hints">
+          <p class="error-hints-title">Common causes</p>
+          <ul class="error-hints-list">
+            <li>The sign-in link has expired or was already used</li>
+            <li>The provider's sign-in window was closed before finishing</li>
+            <li>Your account is disabled or lacks the required permissions</li>
+          </ul>
+          <p class="error-hints-foot">
+            Still stuck?
+            <a routerLink="/forgot-password">Try password recovery</a>
+            or contact your administrator.
+          </p>
+        </div>
+      </div>
     } @else {
-      <a class="secondary-link" routerLink="/login">Return to Sign In</a>
+      <!-- Non-error states: subtle "back to sign in" link -->
+      @if (!hasNavigated()) {
+        <button
+          type="button"
+          class="secondary-link-button"
+          (click)="returnToSignIn()"
+        >
+          Cancel and return to sign in
+        </button>
+      }
     }
   </section>
 </main>

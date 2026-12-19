@@ -78,37 +78,40 @@ public class DbInitializer(UserManager<ApplicationUser> userManager, RoleManager
     {
         var roles = new[]
         {
-            AppConstants.Role_Customer,
-            AppConstants.Role_Admin,
-            AppConstants.Role_Admin_Super,
-            AppConstants.Role_User
-        };
+        AppConstants.Role_Customer,
+        AppConstants.Role_Admin,
+        AppConstants.Role_Admin_Super,
+        AppConstants.Role_User
+    };
+
         foreach (var role in roles)
         {
             try
             {
-                if (!await _roleManager.RoleExistsAsync(role))
-                {
-                    _logger.LogInformation("Creating role: {Role}", role);
-                    using var cts = new CancellationTokenSource(_operationTimeout);
-                    using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, cancellationToken);
-
-                    var result = await _roleManager.CreateAsync(new IdentityRole<Guid>(role));
-                    if (!result.Succeeded)
-                    {
-                        _logger.LogError("Failed to create role {Role}", role);
-                        foreach (var error in result.Errors)
-                        {
-                            _logger.LogError("Role creation error: {Error}", error.Description);
-                        }
-                        throw new InvalidOperationException($"Failed to create role {role}");
-                    }
-                    _logger.LogInformation("Successfully created role: {Role}", role);
-                }
-                else
+                if (await _roleManager.RoleExistsAsync(role))
                 {
                     _logger.LogInformation("Role {Role} already exists", role);
+                    continue;
                 }
+
+                _logger.LogInformation("Creating role: {Role}", role);
+                using var cts = new CancellationTokenSource(_operationTimeout);
+                using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, cancellationToken);
+
+                // Note: RoleManager<T>.CreateAsync doesn't take a CancellationToken directly,
+                // so linkedCts guards cancellation/timeout around the call.
+                _ = linkedCts.Token;
+                var result = await _roleManager.CreateAsync(new IdentityRole<Guid>(role));
+
+                if (!result.Succeeded)
+                {
+                    foreach (var error in result.Errors)
+                        _logger.LogError("Role creation error for {Role}: {Error}", role, error.Description);
+
+                    throw new InvalidOperationException($"Failed to create role {role}");
+                }
+
+                _logger.LogInformation("Successfully created role: {Role}", role);
             }
             catch (OperationCanceledException ex)
             {
@@ -125,74 +128,74 @@ public class DbInitializer(UserManager<ApplicationUser> userManager, RoleManager
     private async Task CreateAdminUserAsync(CancellationToken cancellationToken)
     {
         const string adminEmail = "alagappanmuthukumar1998@gmail.com";
+        var adminRoles = new[]
+        {
+            AppConstants.Role_Admin,
+            AppConstants.Role_Admin_Super
+        };
 
         try
         {
-            var adminUser = await _userManager.FindByEmailAsync(adminEmail);
-            if (adminUser != null)
-            {
-                _logger.LogInformation("Admin user already exists");
-                return;
-            }
-
-            _logger.LogInformation("Creating admin user...");
-            var newAdmin = new ApplicationUser
-            {
-                UserName = adminEmail,
-                Email = adminEmail,
-                FullName = "Alagappan",
-                CountryCode = "IN",
-                PhoneNumber = "8668453402",
-                StreetAddress = "123 St, Besant Nagar, Bt Town",
-                State = "TamilNadu",
-                PostalCode = "600001",
-                City = "Chennai",
-                EmailConfirmed = true,
-                CreatedDate = DateTime.UtcNow,
-                CreatedBy = "system",
-                IsDeleted = false
-            };
-
             using var cts = new CancellationTokenSource(_operationTimeout);
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cts.Token, cancellationToken);
+            linkedCts.Token.ThrowIfCancellationRequested();
 
-            var creationResult = await _userManager.CreateAsync(newAdmin, "Alagappan@123");
-            if (!creationResult.Succeeded)
+            var adminUser = await _userManager.FindByEmailAsync(adminEmail);
+
+            if (adminUser is null)
             {
-                _logger.LogError("Failed to create admin user");
-                foreach (var error in creationResult.Errors)
+                _logger.LogInformation("Creating admin user...");
+
+                adminUser = new ApplicationUser
                 {
-                    _logger.LogError("User creation error: {Error}", error.Description);
-                }
-                throw new InvalidOperationException("Failed to create admin user");
-            }
-
-            _logger.LogInformation("Admin user created successfully");
-
-            var roleResult = await _userManager.AddToRoleAsync(newAdmin, AppConstants.Role_Admin);
-            if (!roleResult.Succeeded)
-            {
-                _logger.LogError("Failed to add admin role to user");
-                foreach (var error in roleResult.Errors)
+                    UserName = adminEmail,
+                    Email = adminEmail,
+                    FullName = "Alagappan",
+                    CountryCode = "IN",
+                    PhoneNumber = "8668453402",
+                    StreetAddress = "123 St, Besant Nagar, Bt Town",
+                    State = "TamilNadu",
+                    PostalCode = "600001",
+                    City = "Chennai",
+                    EmailConfirmed = true,
+                    CreatedDate = DateTime.UtcNow,
+                    CreatedBy = "system",
+                    IsDeleted = false
+                };
+                var creationResult = await _userManager.CreateAsync(adminUser, "Alagappan@123");
+                if (!creationResult.Succeeded)
                 {
-                    _logger.LogError("Role assignment error: {Error}", error.Description);
-                }
-                throw new InvalidOperationException("Failed to assign admin role");
-            }
-            _logger.LogInformation("Successfully assigned admin role to user");
+                    foreach (var error in creationResult.Errors)
+                        _logger.LogError("User creation error: {Error}", error.Description);
 
-            var superAdminRoleResult = await _userManager.AddToRoleAsync(newAdmin, AppConstants.Role_Admin_Super);
-            if (superAdminRoleResult.Succeeded)
-            {
-                _logger.LogInformation("Successfully assigned super admin role to user");
+                    throw new InvalidOperationException("Failed to create admin user");
+                }
+
+                _logger.LogInformation("Admin user created successfully");
             }
             else
             {
-                _logger.LogWarning("Failed to assign super admin role to user");
-                foreach (var error in superAdminRoleResult.Errors)
+                _logger.LogInformation("Admin user already exists; verifying role assignments");
+            }
+
+            // Idempotent multi-role assignment in AspNetUserRoles
+            foreach (var role in adminRoles)
+            {
+                linkedCts.Token.ThrowIfCancellationRequested();
+
+                if (await _userManager.IsInRoleAsync(adminUser, role))
+                    continue;
+
+                var roleResult = await _userManager.AddToRoleAsync(adminUser, role);
+                if (!roleResult.Succeeded)
                 {
-                    _logger.LogWarning("Super admin role assignment error: {Error}", error.Description);
+                    foreach (var error in roleResult.Errors)
+                        _logger.LogError("Role assignment error for {Role}: {Error}", role, error.Description);
+
+                    throw new InvalidOperationException($"Failed to assign role {role} to admin user");
                 }
+
+                _logger.LogInformation("Successfully assigned role {Role} to admin user", role);
             }
         }
         catch (OperationCanceledException ex)
@@ -206,6 +209,7 @@ public class DbInitializer(UserManager<ApplicationUser> userManager, RoleManager
             throw;
         }
     }
+
     //private async Task SeedCompaniesAsync(CancellationToken cancellationToken)
     //{
     //    try

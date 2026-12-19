@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InvoiceHub.Infrastructure.Migrations
 {
     [DbContext(typeof(InvoiceHubDbContext))]
-    [Migration("20261217095503_InitialMigration")]
+    [Migration("20261219112924_InitialMigration")]
     partial class InitialMigration
     {
         /// <inheritdoc />

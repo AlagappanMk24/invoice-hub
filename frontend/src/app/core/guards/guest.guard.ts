@@ -1,6 +1,7 @@
 import { CanActivateFn, Router } from '@angular/router';
 import { inject } from '@angular/core';
 import { AuthService } from '../../features/auth/services/auth.service';
+import { map, catchError, of } from 'rxjs';
 export const guestGuard: CanActivateFn = (route,state) => {
   // -----------------------------------
   // SERVICES
@@ -14,18 +15,17 @@ export const guestGuard: CanActivateFn = (route,state) => {
   // AUTH CHECK
   // -----------------------------------
 
-  const isAuthenticated = authService.isLoggedIn();
-
-  // -----------------------------------
-  // ALREADY LOGGED IN
-  // -----------------------------------
-
-  if (isAuthenticated) {
+ if (authService.isLoggedIn()) {
     return router.createUrlTree(['/dashboard']);
   }
 
-  // -----------------------------------
-  // ALLOW GUEST USER
-  // -----------------------------------
-  return true;
+
+ // Not logged in? Try a refresh — the user might have a valid refresh
+  // cookie but no in-memory token (e.g., after F5 on /login).
+  return authService.refreshSession().pipe(
+    map((session) =>
+      session ? router.createUrlTree(['/dashboard']) : true,
+    ),
+    catchError(() => of(true)),
+  );
 };

@@ -13,15 +13,36 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   if (requestUrl.origin !== apiBase.origin) return next(request);
   const isAuthEndpoint = requestUrl.pathname.includes('/api/v1/auth/');
   const token = auth.getAccessToken();
-  const authenticatedRequest = token ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : request;
+  const authenticatedRequest = token
+    ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
+    : request;
 
-  return next(authenticatedRequest).pipe(catchError((error: unknown) => {
-    if (!(error instanceof HttpErrorResponse) || error.status !== 401 || isAuthEndpoint || !token) return throwError(() => error);
-    return auth.refreshSession().pipe(
-      switchMap((session) => session
-        ? next(request.clone({ setHeaders: { Authorization: `Bearer ${session.accessToken}` } }))
-        : (router.navigate(['/login']), throwError(() => error))),
-      catchError((refreshError: unknown) => { void router.navigate(['/login']); return throwError(() => refreshError); }),
-    );
-  }));
+  return next(authenticatedRequest).pipe(
+    catchError((error: unknown) => {
+      if (
+        !(error instanceof HttpErrorResponse) ||
+        error.status !== 401 ||
+        isAuthEndpoint ||
+        !token
+      )
+        return throwError(() => error);
+      return auth.refreshSession().pipe(
+        switchMap((session) =>
+          session
+            ? next(
+                request.clone({
+                  setHeaders: {
+                    Authorization: `Bearer ${session.accessToken}`,
+                  },
+                }),
+              )
+            : (router.navigate(['/login']), throwError(() => error)),
+        ),
+        catchError((refreshError: unknown) => {
+          void router.navigate(['/login']);
+          return throwError(() => refreshError);
+        }),
+      );
+    }),
+  );
 };
